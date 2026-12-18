@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign Up — World Class Gymnastics</title>
+  <link rel="icon" type="image/svg+xml" href="public/images/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="site-sticky-top"><div id="header-root"></div></div>
+
+  <main style="max-width:560px;margin:3rem auto;padding:1.5rem;width:100%;">
+    <section class="boxed-panel" style="border-radius:0;border-top:5px solid #D02027;box-shadow:none;">
+      <a href="index.html" style="text-decoration:none;color:#292562;font-weight:700;">&larr; Back to Home</a>
+      <h1 style="margin-top:1rem;text-transform:uppercase;">Create an account</h1>
+      <p style="color:var(--text-muted);margin-bottom:1.25rem;">Sign up to book lessons, manage your schedule, and save your preferences.</p>
+
+      <div id="signup-success" style="display:none;color:#15803d;font-weight:700;margin-bottom:1rem;">Account created &mdash; redirecting&hellip;</div>
+      <div id="signup-error" style="display:none;color:#D02027;font-weight:700;margin-bottom:1rem;"></div>
+
+      <form id="signup-form">
+        <div class="form-group">
+          <label for="signup-name">Full name</label>
+          <input id="signup-name" name="name" type="text" required autocomplete="name">
+        </div>
+        <div class="form-group">
+          <label for="signup-email">Email address</label>
+          <input id="signup-email" name="email" type="email" required autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label for="signup-password">Password</label>
+          <input id="signup-password" name="password" type="password" minlength="6" required autocomplete="new-password">
+        </div>
+        <div class="form-group">
+          <label for="signup-password-confirm">Confirm password</label>
+          <input id="signup-password-confirm" name="passwordConfirm" type="password" minlength="6" required>
+        </div>
+        <button type="submit" class="ddga-btn-red" style="width:100%;">Create account</button>
+      </form>
+
+      <p style="margin-top:1.25rem;">Already have an account? <a href="login.html" style="color:#D02027;font-weight:700;">Log in</a></p>
+    </section>
+  </main>
+
+  <div id="footer-root"></div>
+
+  <script src="src/templates.js"></script>
+  <script type="module" src="/src/auth.js"></script>
+  <script>
+    const form = document.getElementById('signup-form');
+    const success = document.getElementById('signup-success');
+    const error = document.getElementById('signup-error');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      error.style.display = 'none';
+      success.style.display = 'none';
+
+      const name = document.getElementById('signup-name').value.trim();
+      const email = document.getElementById('signup-email').value.trim();
+      const password = document.getElementById('signup-password').value;
+      const confirm = document.getElementById('signup-password-confirm').value;
+
+      if (password !== confirm) {
+        error.textContent = 'Passwords do not match.';
+        error.style.display = 'block';
+        return;
+      }
+
+      try {
+        const submitBtn = form.querySelector('button[type="submit"]');
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Creating account...';
+        await window.auth.signupUser({ name, email, password });
+        success.style.display = 'block';
+        setTimeout(() => { window.location.href = 'index.html'; }, 1000);
+      } catch (err) {
+        error.textContent = err.message || 'Failed to create account.';
+        error.style.display = 'block';
+      } finally {
+        const submitBtn = form.querySelector('button[type="submit"]');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Create account';
+      }
+    });
+  </script>
+</body>
+</html>

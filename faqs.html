@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#292562">
+  <title>Frequently Asked Questions | World Class Gymnastics</title>
+  <link rel="icon" type="image/svg+xml" href="public/images/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a href="#main-content" style="position:absolute;left:-9999px;top:auto;">Skip to main content</a>
+  <div class="site-sticky-top"><div id="header-root"></div></div>
+
+  <main id="main-content" class="ddga-main">
+    <section class="ddga-subhero" style="padding:48px 0 28px;text-align:center;">
+      <div class="ddga-container">
+        <h1 style="font-size:clamp(2rem,3.6vw,3rem);font-weight:900;color:#292562;">FREQUENTLY ASKED QUESTIONS</h1>
+        <p style="max-width:680px;margin:10px auto 22px;">Search below or filter by category to learn everything you need before your first visit.</p>
+        <input id="faq-search-input" type="search" placeholder="Search FAQs (e.g., attire, toddler, open gym, birthday, tuition)..." aria-label="Search FAQs" style="max-width:560px;width:100%;padding:13px 16px;border:2px solid #292562;font-family:inherit;font-size:0.96rem;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px;" id="faq-filter-pills">
+          <button type="button" class="ddga-btn-red" data-faq-filter="all" style="padding:10px 18px;font-size:0.82rem;">ALL FAQS</button>
+          <button type="button" class="ddga-btn-navy" data-faq-filter="classes" style="padding:10px 18px;font-size:0.82rem;">CLASSES</button>
+          <button type="button" class="ddga-btn-navy" data-faq-filter="ninja" style="padding:10px 18px;font-size:0.82rem;">TUMBLING &amp; NINJA</button>
+          <button type="button" class="ddga-btn-navy" data-faq-filter="camps" style="padding:10px 18px;font-size:0.82rem;">CAMPS</button>
+          <button type="button" class="ddga-btn-navy" data-faq-filter="parties" style="padding:10px 18px;font-size:0.82rem;">BIRTHDAY PARTIES</button>
+          <button type="button" class="ddga-btn-navy" data-faq-filter="opengym" style="padding:10px 18px;font-size:0.82rem;">OPEN GYM</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="ddga-subpage-band is-ice">
+      <div class="ddga-container" style="max-width:920px;">
+        <div class="ddga-faq-list" id="ddga-faq-list">
+          <details class="ddga-faq-item" data-faq-cat="classes" open>
+            <summary>Do you offer classes for toddlers and total beginners?</summary>
+            <p>Yes! Both our Newport News and Suffolk facilities welcome new students year-round starting at age 2. Beginners are grouped by age and comfort level so every child feels encouraged from day one.</p>
+          </details>
+          <details class="ddga-faq-item" data-faq-cat="classes">
+            <summary>What should my child wear to class or Open Gym?</summary>
+            <p>Athletes should wear a comfortable leotard or fitted athletic shirt and shorts/leggings with no zippers, buttons, or jewelry. Hair should be tied back securely and athletes train barefoot in the gym.</p>
+          </details>
+          <details class="ddga-faq-item" data-faq-cat="ninja">
+            <summary>Can beginners join Tumbling &amp; Ninja Agility classes?</summary>
+            <p>Yes! Our Tumbling &amp; Ninja classes welcome ages 5&ndash;16 at beginner through advanced levels, covering forward rolls, cartwheels, handsprings, trampoline awareness, and obstacle strength.</p>
+          </details>
+          <details class="ddga-faq-item" data-faq-cat="opengym">
+            <summary>When are Friday Open Gym and Parents&rsquo; Night Out?</summary>
+            <p>Friday Open Gym runs 7:30&ndash;9:30 PM at both Newport News and Suffolk. Parents&rsquo; Night Out runs monthly for ages 6+ with games, gymnastics, and supervised fun.</p>
+          </details>
+          <details class="ddga-faq-item" data-faq-cat="parties">
+            <summary>What is included in a Birthday Party package?</summary>
+            <p>Packages include coach-led gym play on spring floors, obstacle courses, and foam pits, plus private celebration room time, setup, and cleanup. Packages range from Group Play ($252) through Ultimate VIP ($528).</p>
+          </details>
+          <details class="ddga-faq-item" data-faq-cat="camps">
+            <summary>Do kids need prior gymnastics experience for Summer or School Break Camps?</summary>
+            <p>No prior experience is needed! Campers are grouped by age and skill level so both newcomers and experienced gymnasts have an awesome week.</p>
+          </details>
+          <details class="ddga-faq-item" data-faq-cat="classes">
+            <summary>Where are World Class Gymnastics locations?</summary>
+            <p>Visit our National Training Center at 343 Bell King Road, Newport News, VA 23606 &mdash; (757) 881-9920 &mdash; or our Suffolk facility at 5196 Nansemond Parkway, Suffolk, VA 23435 (next to Life Storage) &mdash; (757) 488-5050.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-root"></div>
+  <script src="src/templates.js"></script>
+  <script src="src/script.js"></script>
+  <script type="module" src="/src/auth.js"></script>
+  <script>
+    (function () {
+      const searchEl = document.getElementById('faq-search-input');
+      const items = Array.from(document.querySelectorAll('#ddga-faq-list .ddga-faq-item'));
+      const pills = Array.from(document.querySelectorAll('#faq-filter-pills [data-faq-filter]'));
+      let activeCat = 'all';
+
+      function applyFilter() {
+        const q = (searchEl ? searchEl.value : '').trim().toLowerCase();
+        items.forEach(item => {
+          const matchesCat = activeCat === 'all' || item.dataset.faqCat === activeCat;
+          const matchesText = !q || item.textContent.toLowerCase().includes(q);
+          item.style.display = (matchesCat && matchesText) ? '' : 'none';
+        });
+      }
+
+      if (searchEl) searchEl.addEventListener('input', applyFilter);
+      pills.forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.dataset.faqFilter;
+          pills.forEach(p => {
+            p.className = (p === btn) ? 'ddga-btn-red' : 'ddga-btn-navy';
+          });
+          applyFilter();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

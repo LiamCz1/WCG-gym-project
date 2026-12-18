@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#292562">
+  <title>Get Started — Free Trial Class | World Class Gymnastics</title>
+  <link rel="icon" type="image/svg+xml" href="public/images/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a href="#main-content" style="position:absolute;left:-9999px;top:auto;">Skip to main content</a>
+  <div class="site-sticky-top"><div id="header-root"></div></div>
+
+  <main id="main-content" class="ddga-main">
+    <section class="ddga-subpage-band">
+      <div class="ddga-container">
+        <div class="ddga-trial-grid">
+          <div>
+            <h1 style="font-size:clamp(2rem,3.4vw,2.75rem);font-weight:900;text-transform:uppercase;color:#292562;line-height:1.1;">TRY A FREE GYMNASTICS CLASS!</h1>
+            <h2 style="font-size:1.15rem;color:#D02027;text-transform:uppercase;margin:10px 0 18px;">WHAT HAPPENS NEXT?</h2>
+
+            <ol class="ddga-steps-list">
+              <li><span class="ddga-step-num">1</span><div><strong>Pick Your Hampton Roads Location</strong><br>Choose between our Newport News National Training Center or Suffolk facility.</div></li>
+              <li><span class="ddga-step-num">2</span><div><strong>Share Your Child&rsquo;s Age &amp; Experience</strong><br>Tell us whether they are a preschool explorer, beginner, tumbler, or competitive gymnast.</div></li>
+              <li><span class="ddga-step-num">3</span><div><strong>Confirm Your Trial Date</strong><br>Our front desk pairs your child with the best-fit class day and time.</div></li>
+              <li><span class="ddga-step-num">4</span><div><strong>Complete Your Online Waiver</strong><br>Quick digital registration before stepping onto the spring floor.</div></li>
+              <li><span class="ddga-step-num">5</span><div><strong>Arrive &amp; Watch Confidence Soar!</strong><br>Meet your coach, enjoy our parent viewing area, and celebrate your child&rsquo;s first World Class Moment.</div></li>
+            </ol>
+
+            <div style="background:#F5FAFF;padding:20px;border-left:4px solid #292562;">
+              <h3 style="font-size:1rem;text-transform:uppercase;">Intermediate or Competitive Evaluation?</h3>
+              <p style="font-size:0.92rem;margin-top:6px;">Already have gymnastics experience or interested in our USAG Competitive Team? Note your current level in the form and our team directors will schedule a complimentary skill placement evaluation.</p>
+            </div>
+          </div>
+
+          <div class="ddga-trial-card">
+            <div style="text-align:center;margin-bottom:20px;">
+              <span class="ddga-brand-emblem" style="margin:0 auto 10px;">WCG</span>
+              <h2 class="ddga-h3">PICK YOUR LOCATION</h2>
+              <p style="font-size:0.88rem;color:#4A4A4A;">Request a Free Trial Class at Newport News or Suffolk</p>
+            </div>
+
+            <form id="ddga-trial-form">
+              <label for="trial-location">Facility Location</label>
+              <select id="trial-location" required>
+                <option value="newport-news">Newport News &mdash; 343 Bell King Rd</option>
+                <option value="suffolk">Suffolk &mdash; 5196 Nansemond Pkwy</option>
+              </select>
+
+              <label for="trial-program">Program Interest</label>
+              <select id="trial-program" required>
+                <option value="Preschool & Junior (Ages 2-5)">Preschool &amp; Junior Gym (Ages 2&ndash;5)</option>
+                <option value="Recreational Gymnastics (Ages 6-14+)">Recreational Gymnastics (Ages 6&ndash;14+)</option>
+                <option value="Tumbling & Ninja Agility (Ages 5-16)">Tumbling &amp; Ninja Agility (Ages 5&ndash;16)</option>
+                <option value="USAG Competitive Team Eval">USAG Competitive Team Evaluation</option>
+                <option value="Private 1-on-1 Coaching">Private 1-on-1 Coaching</option>
+              </select>
+
+              <label for="trial-parent">Parent / Guardian Name</label>
+              <input id="trial-parent" type="text" required placeholder="Full name">
+
+              <label for="trial-athlete">Athlete Name &amp; Age</label>
+              <input id="trial-athlete" type="text" required placeholder="e.g. Maya, Age 7">
+
+              <label for="trial-email">Email Address</label>
+              <input id="trial-email" type="email" required placeholder="you@example.com">
+
+              <label for="trial-phone">Phone Number</label>
+              <input id="trial-phone" type="tel" required placeholder="(757) 555-0199">
+
+              <button type="submit" class="ddga-btn-red" style="width:100%;">REQUEST FREE TRIAL CLASS</button>
+              <p id="trial-status" style="margin-top:12px;font-weight:700;color:#292562;"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-root"></div>
+  <script src="src/templates.js"></script>
+  <script src="src/script.js"></script>
+  <script type="module" src="/src/auth.js"></script>
+  <script>
+    (function () {
+      const form = document.getElementById('ddga-trial-form');
+      const locSelect = document.getElementById('trial-location');
+      const params = new URLSearchParams(window.location.search);
+      const urlLoc = params.get('location');
+      if (locSelect && (urlLoc === 'newport-news' || urlLoc === 'suffolk')) {
+        locSelect.value = urlLoc;
+      }
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const status = document.getElementById('trial-status');
+          const facilityName = locSelect.value === 'suffolk' ? 'Suffolk' : 'Newport News';
+          if (status) {
+            status.textContent = `Trial request submitted for ${facilityName}! Our front desk will reach out shortly, or call us anytime to lock in your spot.`;
+          }
+          form.reset();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>World Class Gymnastics | My Bookings</title>
+  <link rel="icon" type="image/svg+xml" href="public/images/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="header-root"></div>
+
+  <main id="main-content" style="max-width:900px;margin:2rem auto;padding:1rem;">
+    <section class="boxed-panel">
+      <h1 style="margin-top:0;">My Bookings</h1>
+      <p style="color:var(--text-muted);">Enter your booking reference and email to view bookings saved in this browser (demo only).</p>
+
+      <div id="booking-lookup" style="display:flex;gap:0.5rem;align-items:center;margin:1rem 0 1.5rem 0;">
+        <label for="lookup-reference" style="position:absolute;left:-9999px">Booking reference</label>
+        <input id="lookup-reference" type="text" placeholder="Booking reference" aria-label="Booking reference" style="flex:1;padding:0.6rem;border:1px solid var(--border-color);border-radius:8px;">
+        <label for="lookup-email" style="position:absolute;left:-9999px">Email address</label>
+        <input id="lookup-email" type="email" placeholder="Email address" aria-label="Email address" autocomplete="email" style="flex:1;padding:0.6rem;border:1px solid var(--border-color);border-radius:8px;">
+        <button id="lookup-btn" class="btn" type="button">View Bookings</button>
+      </div>
+
+      <div id="bookings-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <div id="footer-root"></div>
+
+  <script src="src/templates.js"></script>
+  <script src="src/script.js"></script>
+  <script type="module">
+    import { loadMyBookings } from './src/supabase-data.js';
+    import { supabase } from './src/supabase-client.js';
+
+    function renderLocalLookup(reference, email) {
+      const listEl = document.getElementById('bookings-list');
+      const allSlots = [
+        ...window.WCGFacility.getBookedSlots('newport-news').map(s => ({ ...s, facilityLabel: 'Newport News' })),
+        ...window.WCGFacility.getBookedSlots('suffolk').map(s => ({ ...s, facilityLabel: 'Suffolk' }))
+      ];
+      const refUpper = String(reference || '').trim().toUpperCase();
+      const emailLower = String(email || '').trim().toLowerCase();
+      if (!refUpper || !emailLower) {
+        listEl.innerHTML = '<p class="no-bookings">Enter your booking reference and email above to look up a reservation.</p>';
+        return;
+      }
+      const matches = allSlots.filter(s =>
+        String(s.reference || '').trim().toUpperCase() === refUpper &&
+        String(s.bookerEmail || '').trim().toLowerCase() === emailLower
+      );
+      if (!matches.length) {
+        listEl.innerHTML = '<p class="no-bookings">No matching bookings found in this browser.</p>';
+        return;
+      }
+      listEl.innerHTML = matches.map(s => `
+        <div class="owner-booking-item">
+          <div class="owner-booking-info">
+            <strong>${s.lesson || 'Lesson'} (${s.facilityLabel})</strong>
+            <p>Booking reference: ${s.reference || 'N/A'}</p>
+            <p>${s.date || ''} &middot; ${s.time || ''}</p>
+            <p>Location: ${s.location || s.facilityLabel}</p>
+            <p><strong>Price:</strong> $${((Number(s.price) || 0) * (Number(s.numPeople) || 1)).toFixed(2)}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function renderDashboard() {
+      const listEl = document.getElementById('bookings-list');
+      const lookupDiv = document.getElementById('booking-lookup');
+      const refInput = document.getElementById('lookup-reference');
+      const emailInput = document.getElementById('lookup-email');
+      const lookupBtn = document.getElementById('lookup-btn');
+
+      if (lookupBtn) {
+        lookupBtn.addEventListener('click', () => renderLocalLookup(refInput.value, emailInput.value));
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const qRef = params.get('reference');
+      const qEmail = params.get('email');
+      if (qRef && qEmail && refInput && emailInput) {
+        refInput.value = qRef;
+        emailInput.value = qEmail;
+        renderLocalLookup(qRef, qEmail);
+        return;
+      }
+
+      if (!supabase) {
+        renderLocalLookup('', '');
+        return;
+      }
+
+      const { data: { user }, error: authError } = await supabase.auth.getUser();
+      if (authError || !user) {
+        if (lookupDiv) lookupDiv.style.display = 'flex';
+        listEl.innerHTML = '<p class="no-bookings">Enter your booking reference above, or <a href="login.html">log in</a> to load account bookings.</p>';
+        return;
+      }
+
+      if (lookupDiv) lookupDiv.style.display = 'none';
+      listEl.innerHTML = '<p>Loading your data...</p>';
+
+      try {
+        const bookings = await loadMyBookings();
+        let html = '<h2>My Bookings</h2>';
+        if (!bookings || bookings.length === 0) {
+          html += '<p class="no-bookings">You have no bookings.</p>';
+        } else {
+          bookings.forEach((s) => {
+            html += `
+              <div class="owner-booking-item">
+                <div class="owner-booking-info">
+                  <strong>${s.lesson || 'Lesson'}</strong>
+                  <p>Booking reference: ${s.reference || 'N/A'}</p>
+                  <p>${s.date || ''} &middot; ${s.time || ''}</p>
+                  <p>Email: ${s.email || 'N/A'}</p>
+                  <p><strong>Total Price:</strong> $${(s.details?.totalPrice || 0).toFixed(2)}</p>
+                </div>
+              </div>
+            `;
+          });
+        }
+        listEl.innerHTML = html;
+      } catch (err) {
+        listEl.innerHTML = `<p class="no-bookings">Error loading data: ${err.message}</p>`;
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.renderHeader) renderHeader();
+      if (window.renderFooter) renderFooter();
+      renderDashboard();
+    });
+  </script>
+</body>
+</html>
