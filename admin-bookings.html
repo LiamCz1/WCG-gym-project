@@ -3,125 +3,419 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>APEX GYM | Owner Bookings Calendar</title>
+  <title>World Class Gymnastics | Owner Bookings Spreadsheet</title>
   <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="public/images/favicon.svg">
   <link rel="stylesheet" href="style.css">
-  <script>
-    (function() {
-      const savedTheme = localStorage.getItem('theme') || 'dark';
-      document.documentElement.setAttribute('data-theme', savedTheme);
-    })();
-  </script>
 </head>
 <body>
   <div id="header-root"></div>
 
-  <main>
-    <section class="boxed-panel">
+  <main class="owner-bookings-main">
+    <section class="boxed-panel" style="border-radius:0;box-shadow:none;">
       <div id="owner-access-form">
+        <h1 id="owner-bookings-login-title" style="margin-top:0;">Owner Bookings Spreadsheet</h1>
+        <div id="owner-location-picker" style="margin-bottom: 1rem;">
+          <label for="owner-location-select">Facility Location:</label>
+          <select id="owner-location-select" style="width: 100%; max-width: 340px; padding: 0.65rem; border: 1px solid var(--border-color); border-radius: 0; background: var(--bg-card); color: var(--text-dark);">
+            <option value="newport-news">Newport News Facility</option>
+            <option value="suffolk">Suffolk Facility</option>
+          </select>
+        </div>
         <label for="owner-code">Owner Code:</label>
         <div class="owner-access-group">
           <input type="password" id="owner-code" placeholder="Enter owner code" autocomplete="off">
           <button id="load-owner-bookings-btn" class="verify-btn" type="button">Load Bookings</button>
         </div>
       </div>
-      <div id="owner-calendar" class="owner-calendar" style="display: none;">
-      </div>
+
+      <div id="owner-calendar" class="owner-calendar" style="display: none;"></div>
+
       <div id="owner-booking-actions" style="display: none; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border-color);">
-        <button id="reset-bookings-btn" class="reset-bookings-btn" type="button">Reset All Bookings</button>
+        <button id="reset-bookings-btn" class="reset-bookings-btn" type="button">Reset Facility Bookings</button>
       </div>
     </section>
-
   </main>
 
   <div id="footer-root"></div>
 
   <script src="src/templates.js"></script>
-  <script>renderOwnerHeader();</script>
-
   <script>
-    const ownerAccessCode = 'LiaMycIaa123';
+    let activeOwnerLocation = window.WCGFacility.resolveOwnerLocation() || 'newport-news';
+    let activeWeekStart = getWeekStart(new Date());
+    renderOwnerHeader(activeOwnerLocation);
+
+    function escapeHtml(value) {
+      return String(value == null ? '' : value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
 
     function getBookedSlots() {
-      try {
-        return JSON.parse(localStorage.getItem('bookedLessonSlots') || '[]');
-      } catch (e) {
-        return [];
-      }
+      return window.WCGFacility.getBookedSlots(activeOwnerLocation);
     }
 
     function setBookedSlots(slots) {
-      localStorage.setItem('bookedLessonSlots', JSON.stringify(slots));
+      window.WCGFacility.setBookedSlots(activeOwnerLocation, slots);
+    }
+
+    function getWeekStart(dateInput) {
+      const d = new Date(dateInput);
+      d.setHours(0, 0, 0, 0);
+      d.setDate(d.getDate() - d.getDay());
+      return d;
+    }
+
+    function formatDateKey(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function getWeekDates(weekStart) {
+      const days = [];
+      for (let i = 0; i < 7; i += 1) {
+        const d = new Date(weekStart);
+        d.setDate(weekStart.getDate() + i);
+        days.push(d);
+      }
+      return days;
+    }
+
+    function timeToMinutes(timeStr) {
+      const match = String(timeStr || '').trim().match(/^(\d+):(\d+)\s*(AM|PM)$/i);
+      if (!match) return 9999;
+      let h = parseInt(match[1], 10);
+      const m = parseInt(match[2], 10);
+      const ampm = match[3].toUpperCase();
+      if (ampm === 'PM' && h < 12) h += 12;
+      if (ampm === 'AM' && h === 12) h = 0;
+      return h * 60 + m;
+    }
+
+    function getBookingPrice(booking) {
+      if (booking.price !== undefined && booking.price !== null && booking.price !== '') {
+        return Number(booking.price) || 0;
+      }
+      if (booking.lesson === 'Strength Training') return 50;
+      if (booking.lesson === 'Flexibility & Stretching') return 40;
+      return 0;
+    }
+
+    function formatWeekLabel(weekStart) {
+      const weekEnd = new Date(weekStart);
+      weekEnd.setDate(weekStart.getDate() + 6);
+      const startFmt = weekStart.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+      const endFmt = weekEnd.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+      return `${startFmt} \u2013 ${endFmt}`;
     }
 
     function displayOwnerBookings() {
+      const meta = window.WCGFacility.getMeta(activeOwnerLocation);
       const bookedSlots = getBookedSlots();
       const ownerCalendar = document.getElementById('owner-calendar');
       const ownerAccessForm = document.getElementById('owner-access-form');
       const ownerBookingActions = document.getElementById('owner-booking-actions');
 
+      renderOwnerHeader(activeOwnerLocation);
       ownerAccessForm.style.display = 'none';
       ownerBookingActions.style.display = 'block';
-      ownerCalendar.innerHTML = '';
 
-      if (bookedSlots.length === 0) {
-        ownerCalendar.innerHTML = '<p class="no-bookings">No bookings available.</p>';
-        ownerCalendar.style.display = 'block';
-        return;
-      }
+      const weekDates = getWeekDates(activeWeekStart);
+      const weekKeys = weekDates.map(formatDateKey);
+      const weekKeySet = new Set(weekKeys);
+      const todayKey = formatDateKey(new Date());
 
-      const bookingsByDate = {};
+      // Collect bookings inside this week + index map of all weeks with bookings
+      const weekBookings = [];
+      const bookedWeeksMap = new Map();
+
       bookedSlots.forEach((booking, index) => {
-        const dateKey = booking.date;
-        if (!bookingsByDate[dateKey]) {
-          bookingsByDate[dateKey] = [];
-        }
-        bookingsByDate[dateKey].push({ ...booking, index });
-      });
-
-      const sortedDates = Object.keys(bookingsByDate).sort();
-      sortedDates.forEach(dateKey => {
-        const dateHeader = document.createElement('div');
-        dateHeader.className = 'owner-calendar-date';
-        const dateObj = new Date(dateKey + 'T00:00:00');
-        dateHeader.textContent = dateObj.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
-        ownerCalendar.appendChild(dateHeader);
-
-        const dateList = document.createElement('div');
-        dateList.className = 'owner-date-slot-list';
-
-        bookingsByDate[dateKey].sort((a, b) => a.time.localeCompare(b.time)).forEach(booking => {
-          const bookingItem = document.createElement('div');
-          bookingItem.className = 'owner-booking-item';
-          let lessonPrice = booking.price;
-          if (lessonPrice === undefined) {
-            if (booking.lesson === 'Strength Training') lessonPrice = 50.00;
-            else if (booking.lesson === 'Flexibility & Stretching') lessonPrice = 40.00;
-            else lessonPrice = 0.00;
+        const bDate = booking.date || '';
+        const item = { ...booking, index };
+        if (bDate) {
+          const parsed = new Date(`${bDate}T00:00:00`);
+          if (!Number.isNaN(parsed.getTime())) {
+            const ws = getWeekStart(parsed);
+            const wsKey = formatDateKey(ws);
+            if (!bookedWeeksMap.has(wsKey)) {
+              bookedWeeksMap.set(wsKey, { weekStart: ws, count: 0 });
+            }
+            bookedWeeksMap.get(wsKey).count += 1;
           }
-          const totalPrice = lessonPrice * (booking.numPeople || 1);
-
-          bookingItem.innerHTML = `
-            <div class="owner-booking-info">
-              <strong>${booking.lesson}</strong>
-              <p>${booking.time} &middot; ${booking.type === 'weekly' ? 'Weekly' : 'One-Time'}</p>
-              <p>Booked by: ${booking.bookerName}</p>
-              <p>Email: ${booking.bookerEmail || 'N/A'} &middot; Phone: ${booking.bookerPhone || 'N/A'}</p>
-              <p><strong>Format:</strong> ${booking.delivery === 'in-person' ? 'In Person' : 'Online'}</p>
-              ${booking.location ? `<p><strong>Location:</strong> ${booking.location}</p>` : ''}
-              <p><strong>Total Price:</strong> $${totalPrice.toFixed(2)}</p>
-            </div>
-            <button class="owner-cancel-booking-btn" type="button" data-index="${booking.index}">Cancel</button>
-          `;
-          dateList.appendChild(bookingItem);
-        });
-
-        ownerCalendar.appendChild(dateList);
+        }
+        if (weekKeySet.has(bDate)) {
+          weekBookings.push(item);
+        }
       });
+
+      const weekRevenue = weekBookings.reduce((sum, b) => sum + getBookingPrice(b) * (Number(b.numPeople) || 1), 0);
+
+      // Standard gym hours union any custom booked times in this week
+      const standardTimes = [
+        '9:00 AM', '10:00 AM', '11:00 AM', '12:00 PM',
+        '1:00 PM', '2:00 PM', '3:00 PM', '4:00 PM',
+        '5:00 PM', '6:00 PM', '7:00 PM'
+      ];
+      const timeSet = new Set(standardTimes);
+      weekBookings.forEach(b => {
+        if (b.time) timeSet.add(b.time);
+      });
+      const sortedTimes = Array.from(timeSet).sort((a, b) => timeToMinutes(a) - timeToMinutes(b));
+
+      // Group week bookings by dateKey -> time -> list
+      const cellMap = {};
+      const dayCounts = {};
+      weekKeys.forEach(k => { dayCounts[k] = 0; });
+      weekBookings.forEach(b => {
+        const key = `${b.date}__${b.time || ''}`;
+        if (!cellMap[key]) cellMap[key] = [];
+        cellMap[key].push(b);
+        if (dayCounts[b.date] !== undefined) dayCounts[b.date] += 1;
+      });
+
+      // Build booked weeks dropdown options
+      const sortedBookedWeeks = Array.from(bookedWeeksMap.entries()).sort((a, b) => a[0].localeCompare(b[0]));
+      const activeWeekKey = formatDateKey(activeWeekStart);
+      const bookedWeeksOptions = sortedBookedWeeks.length
+        ? sortedBookedWeeks.map(([wsKey, info]) => {
+            const selected = wsKey === activeWeekKey ? 'selected' : '';
+            return `<option value="${wsKey}" ${selected}>${escapeHtml(formatWeekLabel(info.weekStart))} (${info.count})</option>`;
+          }).join('')
+        : '<option value="">No booked weeks yet</option>';
+
+      // Build 7-column spreadsheet header
+      const dayHeadersHtml = weekDates.map((d, idx) => {
+        const dk = weekKeys[idx];
+        const dayName = d.toLocaleDateString('en-US', { weekday: 'long' });
+        const dateText = d.toLocaleDateString('en-US', { month: 'numeric', day: 'numeric', year: 'numeric' });
+        const isToday = dk === todayKey;
+        const count = dayCounts[dk] || 0;
+        return `
+          <th class="${isToday ? 'is-today' : ''}">
+            <span class="owner-sheet-day-name">${dayName}</span>
+            <span class="owner-sheet-day-date">${dateText}${isToday ? ' &middot; Today' : ''}</span>
+            <span class="owner-sheet-day-count">${count} ${count === 1 ? 'booking' : 'bookings'}</span>
+          </th>`;
+      }).join('');
+
+      // Build spreadsheet body rows (Time x 7 Days)
+      const bodyRowsHtml = sortedTimes.map(timeLabel => {
+        const cells = weekKeys.map(dk => {
+          const entries = cellMap[`${dk}__${timeLabel}`] || [];
+          if (!entries.length) {
+            return `<td><div class="owner-sheet-cell-empty">&mdash;</div></td>`;
+          }
+          const entriesHtml = entries.map(b => {
+            const guests = Number(b.numPeople) || 1;
+            const total = getBookingPrice(b) * guests;
+            const delivery = b.delivery === 'in-person' ? 'In Person' : 'Online';
+            const freq = b.type === 'weekly' ? 'Weekly' : 'One-Time';
+            return `
+              <div class="owner-sheet-entry">
+                <div class="owner-sheet-entry-top">
+                  <span class="owner-sheet-entry-title">${escapeHtml(b.lesson || 'Lesson')}</span>
+                  <button type="button" class="owner-sheet-cancel-mini" data-index="${b.index}" title="Cancel booking" aria-label="Cancel booking for ${escapeHtml(b.lesson)}">&times;</button>
+                </div>
+                <div class="owner-sheet-entry-meta"><strong>${escapeHtml(b.bookerName || 'Guest')}</strong>${guests > 1 ? ` (&times;${guests})` : ''} &middot; $${total.toFixed(2)}</div>
+                <div class="owner-sheet-entry-sub">${escapeHtml(b.time)}${b.endTime ? ` &ndash; ${escapeHtml(b.endTime)}` : ''} &middot; ${delivery} &middot; ${freq}</div>
+                <div class="owner-sheet-entry-sub">${escapeHtml(b.bookerPhone || b.bookerEmail || '')}</div>
+              </div>`;
+          }).join('');
+          return `<td>${entriesHtml}</td>`;
+        }).join('');
+        return `<tr><td class="owner-sheet-time-cell">${escapeHtml(timeLabel)}</td>${cells}</tr>`;
+      }).join('');
+
+      // Build flat spreadsheet ledger rows for selected week
+      const sortedWeekBookings = [...weekBookings].sort((a, b) => {
+        if (a.date !== b.date) return a.date.localeCompare(b.date);
+        return timeToMinutes(a.time) - timeToMinutes(b.time);
+      });
+
+      const ledgerRowsHtml = sortedWeekBookings.length
+        ? sortedWeekBookings.map(b => {
+            const dObj = new Date(`${b.date}T00:00:00`);
+            const dayName = dObj.toLocaleDateString('en-US', { weekday: 'long' });
+            const dateDisplay = dObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+            const guests = Number(b.numPeople) || 1;
+            const total = getBookingPrice(b) * guests;
+            return `
+              <tr>
+                <td><strong>${dayName}</strong></td>
+                <td>${dateDisplay}</td>
+                <td>${escapeHtml(b.time)}${b.endTime ? ` &ndash; ${escapeHtml(b.endTime)}` : ''}</td>
+                <td><strong>${escapeHtml(b.lesson)}</strong></td>
+                <td>${escapeHtml(b.bookerName)}</td>
+                <td>${escapeHtml(b.bookerEmail || 'N/A')}</td>
+                <td>${escapeHtml(b.bookerPhone || 'N/A')}</td>
+                <td>${b.delivery === 'in-person' ? 'In Person' : 'Online'}</td>
+                <td>${b.type === 'weekly' ? 'Weekly' : 'One-Time'}</td>
+                <td>${guests}</td>
+                <td><strong>$${total.toFixed(2)}</strong></td>
+                <td><button class="owner-cancel-booking-btn" type="button" data-index="${b.index}" style="padding:5px 10px;font-size:0.76rem;border-radius:0;">Cancel</button></td>
+              </tr>`;
+          }).join('')
+        : `<tr><td colspan="12" style="text-align:center;color:#64748b;padding:16px;">No bookings scheduled for ${escapeHtml(formatWeekLabel(activeWeekStart))}.</td></tr>`;
+
+      ownerCalendar.innerHTML = `
+        <div class="owner-sheet-header">
+          <div>
+            <span class="hero-overline">${escapeHtml(meta.shortName.toUpperCase())} WEEKLY SCHEDULE</span>
+            <h1 style="margin:4px 0 2px;font-size:1.65rem;">${escapeHtml(meta.fullName)}</h1>
+            <p style="margin:0;color:var(--text-muted);font-size:0.9rem;">${escapeHtml(meta.address)} &middot; ${escapeHtml(meta.phone)}</p>
+          </div>
+          <div class="owner-sheet-summary">
+            <div class="owner-sheet-kpi"><strong>${weekBookings.length}</strong><span>Week Bookings</span></div>
+            <div class="owner-sheet-kpi"><strong>$${weekRevenue.toFixed(2)}</strong><span>Week Revenue</span></div>
+            <div class="owner-sheet-kpi"><strong>${bookedSlots.length}</strong><span>All-Time Bookings</span></div>
+          </div>
+        </div>
+
+        <div class="owner-week-toolbar" aria-label="Week navigation controls">
+          <div class="owner-week-nav-group">
+            <button type="button" id="owner-prev-week" class="owner-week-btn">&larr; Prev Week</button>
+            <button type="button" id="owner-this-week" class="owner-week-btn is-red">This Week</button>
+            <button type="button" id="owner-next-week" class="owner-week-btn">Next Week &rarr;</button>
+            <span class="owner-week-range-label" id="owner-week-range-label">${escapeHtml(formatWeekLabel(activeWeekStart))}</span>
+          </div>
+          <div class="owner-week-jumpers">
+            <label>Jump to Date:
+              <input type="date" id="owner-week-jump" value="${activeWeekKey}">
+            </label>
+            <label>Booked Weeks:
+              <select id="owner-booked-weeks-select">
+                <option value="">-- Select booked week --</option>
+                ${bookedWeeksOptions}
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="owner-sheet-scroll">
+          <table class="owner-sheet-table" aria-label="Weekly bookings spreadsheet">
+            <thead>
+              <tr>
+                <th class="owner-sheet-time-col">Time</th>
+                ${dayHeadersHtml}
+              </tr>
+            </thead>
+            <tbody>
+              ${bodyRowsHtml}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="owner-ledger-wrap">
+          <div class="owner-ledger-header">
+            <h2 style="margin:0;font-size:1.15rem;text-transform:uppercase;">Selected Week Ledger (${escapeHtml(formatWeekLabel(activeWeekStart))})</h2>
+            <button type="button" id="export-week-csv-btn" class="owner-week-btn">Export Week CSV</button>
+          </div>
+          <div class="owner-sheet-scroll">
+            <table class="owner-ledger-table" aria-label="Selected week bookings ledger">
+              <thead>
+                <tr>
+                  <th>Day</th>
+                  <th>Date</th>
+                  <th>Time</th>
+                  <th>Lesson</th>
+                  <th>Booked By</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                  <th>Format</th>
+                  <th>Type</th>
+                  <th>Guests</th>
+                  <th>Total</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${ledgerRowsHtml}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
 
       ownerCalendar.style.display = 'block';
 
-      ownerCalendar.querySelectorAll('.owner-cancel-booking-btn').forEach(btn => {
+      // Wire week switching controls
+      document.getElementById('owner-prev-week').addEventListener('click', () => {
+        activeWeekStart = new Date(activeWeekStart);
+        activeWeekStart.setDate(activeWeekStart.getDate() - 7);
+        displayOwnerBookings();
+      });
+
+      document.getElementById('owner-this-week').addEventListener('click', () => {
+        activeWeekStart = getWeekStart(new Date());
+        displayOwnerBookings();
+      });
+
+      document.getElementById('owner-next-week').addEventListener('click', () => {
+        activeWeekStart = new Date(activeWeekStart);
+        activeWeekStart.setDate(activeWeekStart.getDate() + 7);
+        displayOwnerBookings();
+      });
+
+      document.getElementById('owner-week-jump').addEventListener('change', (e) => {
+        if (!e.target.value) return;
+        const picked = new Date(`${e.target.value}T00:00:00`);
+        if (!Number.isNaN(picked.getTime())) {
+          activeWeekStart = getWeekStart(picked);
+          displayOwnerBookings();
+        }
+      });
+
+      document.getElementById('owner-booked-weeks-select').addEventListener('change', (e) => {
+        if (!e.target.value) return;
+        const picked = new Date(`${e.target.value}T00:00:00`);
+        if (!Number.isNaN(picked.getTime())) {
+          activeWeekStart = getWeekStart(picked);
+          displayOwnerBookings();
+        }
+      });
+
+      // CSV export for selected week
+      document.getElementById('export-week-csv-btn').addEventListener('click', () => {
+        const csvHeaders = ['Day', 'Date', 'Time', 'Lesson', 'Booked By', 'Email', 'Phone', 'Format', 'Type', 'Guests', 'Total'];
+        const csvEscape = (v) => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
+        const rows = sortedWeekBookings.map(b => {
+          const dObj = new Date(`${b.date}T00:00:00`);
+          const dayName = dObj.toLocaleDateString('en-US', { weekday: 'long' });
+          const guests = Number(b.numPeople) || 1;
+          const total = (getBookingPrice(b) * guests).toFixed(2);
+          return [
+            dayName,
+            b.date,
+            b.time,
+            b.lesson,
+            b.bookerName,
+            b.bookerEmail || '',
+            b.bookerPhone || '',
+            b.delivery === 'in-person' ? 'In Person' : 'Online',
+            b.type === 'weekly' ? 'Weekly' : 'One-Time',
+            guests,
+            total
+          ].map(csvEscape).join(',');
+        });
+        const csvContent = [csvHeaders.map(csvEscape).join(','), ...rows].join('\r\n');
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `${activeOwnerLocation}-bookings-${activeWeekKey}.csv`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+      });
+
+      // Cancel booking handlers (both grid cells and ledger rows)
+      ownerCalendar.querySelectorAll('[data-index]').forEach(btn => {
         btn.addEventListener('click', () => {
           const index = parseInt(btn.dataset.index, 10);
           const slots = getBookedSlots();
@@ -143,25 +437,38 @@
       const ownerCodeInput = document.getElementById('owner-code');
       const loadOwnerBookingsBtn = document.getElementById('load-owner-bookings-btn');
       const resetBookingsBtn = document.getElementById('reset-bookings-btn');
+      const locationSelect = document.getElementById('owner-location-select');
+      const locationPicker = document.getElementById('owner-location-picker');
+      const urlLoc = window.WCGFacility.getUrlLocationParam();
 
-      if (sessionStorage.getItem('ownerAuthorized') === 'true') {
+      if (urlLoc && locationPicker) {
+        locationPicker.style.display = 'none';
+        document.getElementById('owner-bookings-login-title').textContent = `${window.WCGFacility.getMeta(urlLoc).shortName} Bookings Spreadsheet`;
+      } else if (locationSelect) {
+        locationSelect.value = activeOwnerLocation;
+        locationSelect.addEventListener('change', () => {
+          activeOwnerLocation = locationSelect.value;
+          renderOwnerHeader(activeOwnerLocation);
+        });
+      }
+
+      if (window.WCGFacility.isOwnerAuthorized(activeOwnerLocation)) {
         displayOwnerBookings();
       }
 
       resetBookingsBtn.addEventListener('click', () => {
-        if (confirm('Reset all bookings? This will remove all saved lesson bookings.')) {
+        const meta = window.WCGFacility.getMeta(activeOwnerLocation);
+        if (confirm(`Reset all ${meta.shortName} bookings? This will only clear bookings for ${meta.shortName}.`)) {
           setBookedSlots([]);
           displayOwnerBookings();
         }
       });
 
       loadOwnerBookingsBtn.addEventListener('click', () => {
-        const enteredCode = ownerCodeInput.value.trim();
-        if (enteredCode !== ownerAccessCode) {
-          alert('Invalid owner code.');
+        if (!window.WCGFacility.authorizeOwner(activeOwnerLocation, ownerCodeInput.value)) {
+          alert(`Invalid owner code for ${window.WCGFacility.getMeta(activeOwnerLocation).shortName}.`);
           return;
         }
-        sessionStorage.setItem('ownerAuthorized', 'true');
         displayOwnerBookings();
       });
 

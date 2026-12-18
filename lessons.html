@@ -4,6 +4,7 @@
 <head>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZF0FKVM306"></script>
+  <script src="src/templates.js"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -14,36 +15,32 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#111827">
-  <title>APEX GYM | Private Gymnastics Lessons & Coaching</title>
-  <meta name="description" content="Book private gymnastics lessons and coaching with USAG-certified instructors at APEX GYM for strength, flexibility, and skill development.">
-  <meta name="geo.region" content="US">
-  <meta name="geo.placename" content="Your City">
-  <meta name="geo.position" content="40.7128;-74.0060">
-  <meta name="ICBM" content="40.7128, -74.0060">
+  <meta name="theme-color" content="#1e3a8a">
+  <title>World Class Gymnastics | Newport News &amp; Suffolk Lessons &amp; Coaching</title>
+  <meta name="description" content="Book private gymnastics lessons and coaching at World Class Gymnastics in Newport News and Suffolk, VA for strength, flexibility, and skill development.">
+  <meta name="geo.region" content="US-VA">
+  <meta name="geo.placename" content="Newport News &amp; Suffolk, VA">
+  <meta name="geo.position" content="37.0871;-76.4730">
+  <meta name="ICBM" content="37.0871, -76.4730">
   <link rel="canonical" href="https://liamcz1.github.io/gymnastics_store/lessons.html">
   
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://liamcz1.github.io/gymnastics_store/lessons.html">
-  <meta property="og:title" content="APEX GYM | Private Gymnastics Lessons & Coaching">
-  <meta property="og:description" content="Book private gymnastics lessons and coaching with USAG-certified instructors at APEX GYM for strength, flexibility, and skill development.">
+  <meta property="og:title" content="World Class Gymnastics | Newport News &amp; Suffolk Lessons &amp; Coaching">
+  <meta property="og:description" content="Book private gymnastics lessons and coaching at World Class Gymnastics in Newport News and Suffolk, VA for strength, flexibility, and skill development.">
   <meta property="og:image" content="https://liamcz1.github.io/gymnastics_store/public/images/hero.jpg">
 
   <!-- Twitter -->
   <meta property="twitter:card" content="summary_large_image">
   <meta property="twitter:url" content="https://liamcz1.github.io/gymnastics_store/lessons.html">
-  <meta property="twitter:title" content="APEX GYM | Private Gymnastics Lessons & Coaching">
-  <meta property="twitter:description" content="Book private gymnastics lessons and coaching with USAG-certified instructors at APEX GYM for strength, flexibility, and skill development.">
+  <meta property="twitter:title" content="World Class Gymnastics | Newport News &amp; Suffolk Lessons &amp; Coaching">
+  <meta property="twitter:description" content="Book private gymnastics lessons and coaching at World Class Gymnastics in Newport News and Suffolk, VA for strength, flexibility, and skill development.">
   <meta property="twitter:image" content="https://liamcz1.github.io/gymnastics_store/public/images/hero.jpg">
 
+  <link rel="icon" type="image/svg+xml" href="public/images/favicon.svg">
   <link rel="stylesheet" href="style.css">
-  <script>
-    (function() {
-      const savedTheme = localStorage.getItem('theme') || 'dark';
-      document.documentElement.setAttribute('data-theme', savedTheme);
-    })();
-  </script>
+  <script src="src/templates.js"></script>
 </head>
 
 <body>
@@ -53,17 +50,32 @@
   <main id="main-content">
     <section id="lessons">
       <h1 style="margin-top: 0; font-size: 2rem; font-weight: 700; color: var(--text-dark);">Available Lessons</h1>
-      <section style="margin: 0 0 1.5rem; padding: 1.25rem 1.4rem; border: 1px solid var(--border-color); border-radius: var(--radius-lg); background: linear-gradient(135deg, rgba(79, 70, 229, 0.04) 0%, rgba(244, 63, 94, 0.04) 100%);">
+      <div class="location-pill-bar" role="tablist" aria-label="Choose gym location for lessons">
+        <button class="location-pill-btn active" type="button" data-lesson-location="newport-news" role="tab" aria-selected="true">Newport News Facility</button>
+        <button class="location-pill-btn" type="button" data-lesson-location="suffolk" role="tab" aria-selected="false">Suffolk Facility</button>
+      </div>
+      <div id="lesson-location-banner" style="margin: 0 0 1.25rem; padding: 1rem 1.25rem; border: 1px solid var(--border-color); border-radius: var(--radius-md); background: var(--bg-card);">
+        <strong id="lesson-location-title">Newport News Facility — World Class Gymnastics</strong>
+        <p id="lesson-location-details" style="margin: 0.25rem 0 0; color: var(--text-muted);">343 Bell King Road, Newport News, VA 23606 &middot; (757) 881-9920</p>
+      </div>
+      <section style="margin: 0 0 1.5rem; padding: 1.25rem 1.4rem; border: 1px solid var(--border-color); border-radius: var(--radius-lg); background: linear-gradient(135deg, rgba(37, 70, 168, 0.06) 0%, rgba(0, 145, 234, 0.05) 100%);">
         <h2 style="margin: 0 0 0.5rem; font-size: 1.15rem;">Lessons that support the bigger training plan</h2>
-        <p style="margin: 0; color: var(--text-muted); line-height: 1.6;">Each lesson is presented alongside the gear and support customers need, so athletes can move from beginner guidance to coaching and purchase without friction.</p>
+        <p style="margin: 0; color: var(--text-muted); line-height: 1.6;">Choose private coaching, small-group sessions, or skill clinics tailored to your gymnast's goals, and reserve your dates in minutes.</p>
       </section>
-      <p style="margin: 0 0 1.5rem; color: var(--text-muted); max-width: 760px; line-height: 1.7;">Book private gymnastics lessons and coaching sessions focused on strength, flexibility, and skill development for athletes of all levels.</p>
+      <p style="margin: 0 0 1rem; color: var(--text-muted); max-width: 760px; line-height: 1.7;">Book private gymnastics lessons and coaching sessions focused on strength, flexibility, and skill development for athletes of all levels.</p>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 1.5rem;">
+        <label for="lesson-quick-select" style="font-weight:800;font-size:0.85rem;text-transform:uppercase;color:#292562;">All Lessons:</label>
+        <select id="lesson-quick-select" style="padding:10px 14px;border:2px solid #292562;background:#fff;color:#272F32;font-weight:700;min-width:260px;">
+          <option value="">-- Select a lesson to book --</option>
+        </select>
+        <button id="lesson-quick-book-btn" type="button" class="ddga-btn-red" style="padding:10px 18px;font-size:0.82rem;display:none;">Book Selected Lesson</button>
+      </div>
       <div class="products-grid"></div>
     </section>
 
     <section id="lessons-info" style="margin-top: 2rem; padding: 1.5rem; border: 1px solid var(--border-color); border-radius: var(--radius-lg); background: var(--bg-main);">
-      <h2 style="margin-top: 0; margin-bottom: 0.75rem; font-size: 1.2rem;">Why families book with APEX GYM</h2>
-      <p style="margin: 0; color: var(--text-muted); line-height: 1.7;">Our private gymnastics lessons focus on strength, flexibility, and skill growth in a supportive environment. Whether your athlete is just beginning or preparing for competition, each lesson is designed to build confidence and consistency.</p>
+      <h2 style="margin-top: 0; margin-bottom: 0.75rem; font-size: 1.2rem;">Why families book with World Class Gymnastics</h2>
+      <p style="margin: 0; color: var(--text-muted); line-height: 1.7;">At both our Newport News National Training Center (343 Bell King Rd) and our Suffolk facility (5196 Nansemond Pkwy), coaches teach athletes from age 2 through Olympic level. Whether your gymnast is starting recreational skills or preparing for competition, each lesson builds confidence and consistency.</p>
     </section>
 
     <section id="my-bookings">
@@ -94,7 +106,7 @@
     </section>
 
     <section id="payment-section"
-      style="margin-top: 3rem; padding: 2.25rem; background: linear-gradient(135deg, rgba(99, 102, 241, 0.02) 0%, rgba(244, 63, 94, 0.02) 100%); border: 1px solid var(--border-color); border-radius: var(--radius-lg); box-shadow: 0 10px 30px rgba(0,0,0,0.01);">
+      style="margin-top: 3rem; padding: 2.25rem; background: linear-gradient(135deg, rgba(37, 70, 168, 0.04) 0%, rgba(0, 145, 234, 0.04) 100%); border: 1px solid var(--border-color); border-radius: var(--radius-lg); box-shadow: 0 10px 30px rgba(0,0,0,0.01);">
       <h2 style="margin-bottom: 0.5rem;">Payment</h2>
       <p style="margin-bottom: 1.5rem; color: var(--text-muted);">Scan the QR code below to complete your payment
         securely via Venmo:</p>
@@ -109,63 +121,76 @@
 
   <!-- Booking Modal -->
   <div id="booking-modal" class="modal" style="display: none;">
-    <div class="modal-content">
+    <div class="modal-content booking-modal-wide">
       <button class="close" type="button" aria-label="Close booking form">&times;</button>
-      <h2 id="modal-title">Book Your Lesson</h2>
+      <h2 id="modal-title" style="margin-bottom:14px;">Book Your Lesson</h2>
       <input type="hidden" id="lesson-name" name="lesson-name">
 
-      <div class="form-group">
-        <label for="booker-name">Your Name:</label>
-        <input type="text" id="booker-name" name="booker-name" placeholder="Enter your name" required>
-      </div>
-
-      <div class="form-group">
-        <label for="booker-email">Your Email Address:</label>
-        <input type="email" id="booker-email" name="booker-email" placeholder="Enter your email address" required>
-      </div>
-
-      <div class="form-group">
-        <label for="booker-phone">Your Phone Number:</label>
-        <input type="tel" id="booker-phone" name="booker-phone" placeholder="Enter your phone number" required>
-      </div>
-
-      <div class="form-group">
-        <label for="promo-code">Promo Code (optional)</label>
-        <input type="text" id="promo-code" name="promo-code" placeholder="Enter a promo code">
+      <div class="booking-form-row">
+        <div class="form-group">
+          <label for="booker-name">Your Name:</label>
+          <input type="text" id="booker-name" name="booker-name" placeholder="Enter your name" required>
+        </div>
+        <div class="form-group">
+          <label for="booker-email">Your Email Address:</label>
+          <input type="email" id="booker-email" name="booker-email" placeholder="Enter your email address" required>
+        </div>
+        <div class="form-group">
+          <label for="booker-phone">Your Phone Number:</label>
+          <input type="tel" id="booker-phone" name="booker-phone" placeholder="Enter your phone number" required>
+        </div>
+        <div class="form-group">
+          <label for="promo-code">Promo Code (optional)</label>
+          <input type="text" id="promo-code" name="promo-code" placeholder="Enter a promo code">
+        </div>
       </div>
 
       <input type="hidden" id="num-people" name="num-people" value="1">
 
       <div class="booking-type-selector">
-          <fieldset>
-            <legend>Booking Type</legend>
-        <div class="booking-options">
-          <label class="booking-option">
-            <input type="radio" name="booking-type" value="one-time" checked>
-            One-Time
-          </label>
-          <label class="booking-option">
-            <input type="radio" name="booking-type" value="weekly">
-            Every Week
-          </label>
-          </fieldset>
-        </div>
+        <fieldset>
+          <legend>Booking Type</legend>
+          <div class="booking-options">
+            <label class="booking-option">
+              <input type="radio" name="booking-type" value="one-time" checked>
+              One-Time
+            </label>
+            <label class="booking-option">
+              <input type="radio" name="booking-type" value="weekly">
+              Every Week
+            </label>
+          </div>
+        </fieldset>
         <div id="weeks-selector" class="weeks-selector" style="display: none;">
           <label for="num-weeks">Number of Weeks:</label>
           <input type="number" id="num-weeks" name="num-weeks" min="1" max="12" value="4">
         </div>
       </div>
 
-      <div class="calendar-wrapper">
-        <div class="calendar-header">
-          <button id="prev-week" class="nav-btn" type="button" aria-label="Show previous week">&lt;</button>
-          <span id="week-display" aria-live="polite"></span>
-          <button id="next-week" class="nav-btn" type="button" aria-label="Show next week">&gt;</button>
+      <div class="calendar-wrapper" style="margin-top:14px;">
+        <div class="owner-week-toolbar" aria-label="Booking week navigation">
+          <div class="owner-week-nav-group">
+            <button id="prev-week" class="owner-week-btn" type="button" aria-label="Show previous week">&larr; Prev Week</button>
+            <button id="this-week" class="owner-week-btn is-red" type="button">This Week</button>
+            <button id="next-week" class="owner-week-btn" type="button" aria-label="Show next week">Next Week &rarr;</button>
+            <span id="week-display" class="owner-week-range-label" aria-live="polite"></span>
+          </div>
+          <div class="owner-week-jumpers">
+            <label>Jump to Date:
+              <input type="date" id="booking-week-jump">
+            </label>
+          </div>
         </div>
-        <div id="calendar-slots" class="calendar-slots"></div>
+
+        <div id="booking-range-banner" class="booking-range-banner" aria-live="polite">
+          <span id="booking-range-text">Step 1: Click any available time cell below to choose your Start Time.</span>
+          <button type="button" id="clear-slot-selection" class="booking-clear-btn" style="display:none;">Clear Selection</button>
+        </div>
+
+        <div id="calendar-slots" class="owner-sheet-scroll"></div>
       </div>
 
-      <button id="confirm-booking" class="submit-btn" style="display: none;">Confirm Booking</button>
+      <button id="confirm-booking" class="submit-btn" style="display: none; margin-top: 16px;">Confirm Booking</button>
       <div id="selection-display" class="selection-display"></div>
     </div>
   </div>
@@ -205,6 +230,7 @@
     </div>
   </div>
 
+  <script src="src/templates.js"></script>
   <script>
     function formatGoogleCalendarDate(date) {
       return date.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
@@ -218,9 +244,9 @@
       const icsContent = [
         'BEGIN:VCALENDAR',
         'VERSION:2.0',
-        'PRODID:-//APEX GYM//Booking Confirmation//EN',
+        'PRODID:-//World Class Gymnastics//Booking Confirmation//EN',
         'BEGIN:VEVENT',
-        `UID:${Date.now()}@apexgym.com`,
+        `UID:${Date.now()}@worldclassgym.com`,
         `DTSTAMP:${formatICSDate(new Date())}`,
         `DTSTART:${formatICSDate(startDate)}`,
         `DTEND:${formatICSDate(endDate)}`,
@@ -245,18 +271,31 @@
       document.body.removeChild(link);
     }
 
-    const timeSlots = ['9:00 AM', '10:00 AM', '11:00 AM', '1:00 PM', '2:00 PM', '3:00 PM', '4:00 PM', '5:00 PM', '6:00 PM'];
+    const timeSlots = ['9:00 AM', '10:00 AM', '11:00 AM', '12:00 PM', '1:00 PM', '2:00 PM', '3:00 PM', '4:00 PM', '5:00 PM', '6:00 PM', '7:00 PM'];
+
+    function getActiveLessonLocationKey() {
+      try {
+        const param = new URLSearchParams(window.location.search).get('location');
+        if (param === 'newport-news' || param === 'suffolk') {
+          localStorage.setItem('wcgSelectedLocation', param);
+          return param;
+        }
+        const saved = localStorage.getItem('wcgSelectedLocation');
+        if (saved === 'newport-news' || saved === 'suffolk') return saved;
+      } catch (e) {}
+      return 'newport-news';
+    }
+
+    function getLessonLocationMeta() {
+      return window.WCGFacility.getMeta(getActiveLessonLocationKey());
+    }
 
     function getBookedSlots() {
-      try {
-        return JSON.parse(localStorage.getItem('bookedLessonSlots') || '[]');
-      } catch (e) {
-        return [];
-      }
+      return window.WCGFacility.getBookedSlots(getActiveLessonLocationKey());
     }
 
     function setBookedSlots(slots) {
-      localStorage.setItem('bookedLessonSlots', JSON.stringify(slots));
+      window.WCGFacility.setBookedSlots(getActiveLessonLocationKey(), slots);
     }
 
     function formatDateKey(date) {
@@ -267,7 +306,7 @@
     }
 
     function clearBookedSlots() {
-      localStorage.removeItem('bookedLessonSlots');
+      window.WCGFacility.clearBookedSlots(getActiveLessonLocationKey());
     }
 
     let currentWeekStart = null;
@@ -287,8 +326,9 @@
     }
 
     function getActivePromo() {
-      const code = (localStorage.getItem('homePromoCode') || '').trim().toUpperCase();
-      const percent = parseInt(localStorage.getItem('homePromoPercent') || '0', 10);
+      const settings = window.WCGFacility.getSettings(getActiveLessonLocationKey());
+      const code = (settings.promoCode || '').trim().toUpperCase();
+      const percent = parseInt(settings.promoPercent || '0', 10);
       return {
         code,
         percent: Number.isNaN(percent) ? 0 : percent
@@ -411,16 +451,197 @@
       return slotDate > limitDate;
     }
 
+    let selectedSlot = null;
+    let selectedStart = null;
+    let selectedEnd = null;
+    let selectedRangeSlots = [];
+    let activeSlotStepMinutes = 60;
+
+    function formatMinutesLabel(totalMinutes) {
+      const h24 = Math.floor(totalMinutes / 60) % 24;
+      const m = totalMinutes % 60;
+      const suffix = h24 >= 12 ? 'PM' : 'AM';
+      const h12 = h24 % 12 || 12;
+      return `${h12}:${String(m).padStart(2, '0')} ${suffix}`;
+    }
+
+    function formatDurationShort(mins) {
+      if (mins < 60) return `${mins} min`;
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      return m ? `${h} hr ${m} min` : `${h} ${h === 1 ? 'hr' : 'hrs'}`;
+    }
+
+    function addMinutesToTimeLabel(timeLabel, minsToAdd) {
+      const parsed = parseTimeString(timeLabel);
+      const total = parsed.hours * 60 + parsed.minutes + minsToAdd;
+      return formatMinutesLabel(total);
+    }
+
+    function getActiveLessonGridRows() {
+      const step = activeSlotStepMinutes || 60;
+      const rowsMap = new Map();
+
+      if (selectedLessonSchedule && selectedLessonSchedule.byDay && typeof selectedLessonSchedule.byDay === 'object') {
+        Object.values(selectedLessonSchedule.byDay).forEach(dayEntries => {
+          (dayEntries || []).forEach(entry => {
+            const start = typeof entry === 'string' ? entry : entry.start;
+            const end = typeof entry === 'string' ? addMinutesToTimeLabel(entry, step) : entry.end;
+            const singleBlock = typeof entry === 'object' && Boolean(entry.singleBlock);
+            if (start && end) {
+              const key = `${start}|${end}`;
+              const existing = rowsMap.get(key);
+              rowsMap.set(key, { start, end, singleBlock: Boolean(singleBlock || (existing && existing.singleBlock)) });
+            }
+          });
+        });
+      }
+
+      if (rowsMap.size === 0) {
+        const startM = selectedLessonSchedule && selectedLessonSchedule.start
+          ? timeToMinutes(selectedLessonSchedule.start)
+          : 9 * 60;
+        const endM = selectedLessonSchedule && selectedLessonSchedule.end
+          ? timeToMinutes(selectedLessonSchedule.end)
+          : 20 * 60;
+        for (let m = startM; m < endM; m += step) {
+          const s = formatMinutesLabel(m);
+          const e = formatMinutesLabel(Math.min(m + step, endM));
+          rowsMap.set(`${s}|${e}`, { start: s, end: e });
+        }
+      }
+
+      return Array.from(rowsMap.values()).sort((a, b) => {
+        const diff = timeToMinutes(a.start) - timeToMinutes(b.start);
+        return diff !== 0 ? diff : (timeToMinutes(a.end) - timeToMinutes(b.end));
+      });
+    }
+
+    function getSlotAvailability(dateKey, row, bookedSlots) {
+      const time = typeof row === 'string' ? row : row.start;
+      const endTime = typeof row === 'string' ? addMinutesToTimeLabel(row, activeSlotStepMinutes || 60) : row.end;
+      const dateObj = new Date(dateKey + 'T00:00:00');
+      const lessonInput = document.getElementById('lesson-name');
+      const lessonTitle = lessonInput ? lessonInput.value : '';
+
+      if ((selectedLessonType === 'lesson' || selectedLessonType === 'group') && selectedLessonSchedule && selectedLessonSchedule.days && selectedLessonSchedule.days.length) {
+        const dayIdx = dateObj.getDay();
+        const byDay = selectedLessonSchedule.byDay;
+        if (byDay && typeof byDay === 'object') {
+          const dayEntries = byDay[dayIdx] || byDay[String(dayIdx)] || [];
+          const hasMatch = dayEntries.some(entry => {
+            if (typeof entry === 'string') return entry === time;
+            return entry.start === time && entry.end === endTime;
+          });
+          if (!hasMatch) {
+            return { status: 'unavailable', remaining: 0 };
+          }
+        } else {
+          const dayAllowed = selectedLessonSchedule.days.includes(dayIdx);
+          const timeAllowed = timeToMinutes(time) >= timeToMinutes(selectedLessonSchedule.start) && timeToMinutes(time) < timeToMinutes(selectedLessonSchedule.end);
+          if (!dayAllowed || !timeAllowed) {
+            return { status: 'unavailable', remaining: 0 };
+          }
+        }
+      }
+      if (isSlotInPast(dateKey, time)) {
+        return { status: 'past', remaining: 0 };
+      }
+      if (isSlotTooFarInAdvance(dateKey)) {
+        return { status: 'too-far', remaining: 0 };
+      }
+
+      const slotKey = `${dateKey}-${time}`;
+      const matchingBookings = bookedSlots.filter(slot => slot.key === slotKey && slot.lesson === lessonTitle);
+      const bookedPeople = matchingBookings.reduce((total, slot) => total + (Number(slot.numPeople) || 1), 0);
+      const isBooked = selectedLessonType === 'group' && selectedLessonCapacity
+        ? bookedPeople >= selectedLessonCapacity
+        : bookedSlots.some(slot => slot.key === slotKey);
+
+      if (isBooked) {
+        return { status: 'booked', remaining: 0 };
+      }
+      const remaining = selectedLessonType === 'group' && selectedLessonCapacity
+        ? Math.max(0, selectedLessonCapacity - bookedPeople)
+        : null;
+      return { status: 'available', remaining };
+    }
+
+    function updateBookingRangeUI() {
+      const banner = document.getElementById('booking-range-banner');
+      const rangeText = document.getElementById('booking-range-text');
+      const clearBtn = document.getElementById('clear-slot-selection');
+      const selectionDisplay = document.getElementById('selection-display');
+      const confirmBtn = document.getElementById('confirm-booking');
+
+      if (!selectedStart) {
+        if (banner) banner.className = 'booking-range-banner';
+        if (rangeText) rangeText.textContent = 'Step 1: Click any available time cell below to choose your Start Time.';
+        if (clearBtn) clearBtn.style.display = 'none';
+        if (selectionDisplay) selectionDisplay.textContent = '';
+        if (confirmBtn) confirmBtn.style.display = 'none';
+        return;
+      }
+
+      const startDateObj = new Date(selectedStart.dateKey + 'T00:00:00');
+      const displayDate = startDateObj.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric', year: 'numeric' });
+      if (clearBtn) clearBtn.style.display = 'inline-flex';
+
+      if (!selectedEnd) {
+        const singleDur = formatDurationShort(Math.max(1, timeToMinutes(selectedStart.end) - timeToMinutes(selectedStart.start)));
+        if (banner) banner.className = 'booking-range-banner is-picking-end';
+        if (rangeText) {
+          rangeText.textContent = `Step 2: Start Time is ${displayDate} at ${selectedStart.start}. Click an End Time on ${displayDate} (or click ${selectedStart.start} again for ${singleDur}).`;
+        }
+        if (selectionDisplay) selectionDisplay.textContent = '';
+        if (confirmBtn) confirmBtn.style.display = 'none';
+        return;
+      }
+
+      const endDisplay = selectedEnd.end;
+      const totalMinutes = selectedRangeSlots.reduce((sum, s) => sum + Math.max(1, timeToMinutes(s.end) - timeToMinutes(s.start)), 0);
+      const durLabel = formatDurationShort(totalMinutes);
+      const numPeople = parseInt((document.getElementById('num-people') || {}).value, 10) || 1;
+      const bookingTypeRadio = document.querySelector('input[name="booking-type"]:checked');
+      const bookingType = bookingTypeRadio ? bookingTypeRadio.value : 'one-time';
+      const weeksCount = bookingType === 'weekly' ? (parseInt((document.getElementById('num-weeks') || {}).value, 10) || 4) : 1;
+      const isFlatBlock = Boolean((selectedLessonSchedule && selectedLessonSchedule.mode === 'single-block') || selectedRangeSlots.some(s => s.singleBlock));
+      const estTotal = isFlatBlock
+        ? selectedLessonPrice * numPeople * weeksCount
+        : selectedLessonPrice * (totalMinutes / 60) * numPeople * weeksCount;
+
+      if (banner) banner.className = 'booking-range-banner is-complete';
+      if (rangeText) {
+        rangeText.textContent = `Selected: ${displayDate} \u00B7 ${selectedStart.start} \u2013 ${endDisplay} (${durLabel} \u00B7 $${estTotal.toFixed(2)})`;
+      }
+      if (selectionDisplay) {
+        selectionDisplay.textContent = `Selected: ${displayDate} from ${selectedStart.start} to ${endDisplay} (${durLabel})`;
+      }
+      if (confirmBtn) confirmBtn.style.display = 'block';
+    }
+
+    function resetRangeSelection() {
+      selectedSlot = null;
+      selectedStart = null;
+      selectedEnd = null;
+      selectedRangeSlots = [];
+      updateBookingRangeUI();
+    }
+
     function renderCalendar(startDate) {
       const weekDates = getWeekDates(startDate);
       const calendarSlots = document.getElementById('calendar-slots');
       const weekDisplay = document.getElementById('week-display');
+      const weekJumpInput = document.getElementById('booking-week-jump');
       const bookedSlots = getBookedSlots();
+      const todayKey = formatDateKey(new Date());
+      const gridRows = getActiveLessonGridRows();
 
       // Update week display
-      const startFormatted = weekDates[0].toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-      const endFormatted = weekDates[6].toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-      weekDisplay.textContent = `${startFormatted} - ${endFormatted}`;
+      const startFormatted = weekDates[0].toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+      const endFormatted = weekDates[6].toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+      weekDisplay.textContent = `${startFormatted} \u2013 ${endFormatted}`;
+      if (weekJumpInput) weekJumpInput.value = formatDateKey(weekDates[0]);
 
       // Disable prev week button if we are at or before the current week
       const thisWeekStart = new Date();
@@ -448,78 +669,163 @@
         nextWeekBtn.disabled = nextWeekStart > limitDate;
       }
 
-      // Clear calendar
+      // Build spreadsheet table (Time rows x 7 Day columns)
       calendarSlots.innerHTML = '';
-      calendarSlots.className = 'calendar-grid-view';
+      calendarSlots.className = 'owner-sheet-scroll';
 
-      // Create a calendar day column for each day
+      const table = document.createElement('table');
+      table.className = 'owner-sheet-table booking-sheet-table';
+      table.setAttribute('aria-label', 'Lesson booking time spreadsheet');
+
+      const thead = document.createElement('thead');
+      const headerRow = document.createElement('tr');
+      const timeTh = document.createElement('th');
+      timeTh.className = 'owner-sheet-time-col';
+      timeTh.textContent = 'Time';
+      headerRow.appendChild(timeTh);
+
       weekDates.forEach(date => {
-        const dateKey = formatDateKey(date);
-        const dayColumn = document.createElement('div');
-        dayColumn.className = 'day-column';
+        const dk = formatDateKey(date);
+        const isToday = dk === todayKey;
+        const th = document.createElement('th');
+        if (isToday) th.className = 'is-today';
+        const dayName = date.toLocaleDateString('en-US', { weekday: 'long' });
+        const dateStr = date.toLocaleDateString('en-US', { month: 'numeric', day: 'numeric', year: 'numeric' });
+        th.innerHTML = `
+          <span class="owner-sheet-day-name">${dayName}</span>
+          <span class="owner-sheet-day-date">${dateStr}${isToday ? ' &middot; Today' : ''}</span>
+        `;
+        headerRow.appendChild(th);
+      });
+      thead.appendChild(headerRow);
+      table.appendChild(thead);
 
-        // Day header
-        const dayHeader = document.createElement('div');
-        dayHeader.className = 'day-header';
-        dayHeader.innerHTML = `<div class="day-name">${date.toLocaleDateString('en-US', { weekday: 'short' })}</div><div class="day-date">${date.toLocaleDateString('en-US', { month: 'numeric', day: 'numeric' })}</div>`;
-        dayColumn.appendChild(dayHeader);
+      const tbody = document.createElement('tbody');
+      const rangeSet = new Set(selectedRangeSlots.map(s => `${s.dateKey}__${s.start}__${s.end}`));
 
-        // Time slots for this day
-        timeSlots.forEach(time => {
-          if (selectedLessonType === 'lesson' && selectedLessonSchedule && selectedLessonSchedule.days.length) {
-            const dayAllowed = selectedLessonSchedule.days.includes(date.getDay());
-            const timeAllowed = timeToMinutes(time) >= timeToMinutes(selectedLessonSchedule.start) && timeToMinutes(time) < timeToMinutes(selectedLessonSchedule.end);
-            if (!dayAllowed || !timeAllowed) return;
+      gridRows.forEach(row => {
+        const tr = document.createElement('tr');
+        const timeTd = document.createElement('td');
+        timeTd.className = 'owner-sheet-time-cell';
+        timeTd.textContent = `${row.start} \u2013 ${row.end}`;
+        tr.appendChild(timeTd);
+
+        weekDates.forEach(date => {
+          const dateKey = formatDateKey(date);
+          const td = document.createElement('td');
+          const { status, remaining } = getSlotAvailability(dateKey, row, bookedSlots);
+
+          const cellBtn = document.createElement('button');
+          cellBtn.type = 'button';
+
+          if (status === 'booked') {
+            cellBtn.className = 'booking-sheet-cell-btn is-booked';
+            cellBtn.disabled = true;
+            cellBtn.innerHTML = `<span>Booked</span>`;
+          } else if (status === 'past' || status === 'unavailable' || status === 'too-far') {
+            cellBtn.className = 'booking-sheet-cell-btn is-unavailable';
+            cellBtn.disabled = true;
+            cellBtn.innerHTML = `<span>&mdash;</span>`;
+          } else {
+            const isStart = selectedStart && selectedStart.dateKey === dateKey && selectedStart.start === row.start && selectedStart.end === row.end;
+            const isEnd = selectedEnd && selectedEnd.dateKey === dateKey && selectedEnd.start === row.start && selectedEnd.end === row.end;
+            const inRange = rangeSet.has(`${dateKey}__${row.start}__${row.end}`);
+
+            const isSingleMode = Boolean(row.singleBlock || (selectedLessonSchedule && selectedLessonSchedule.mode === 'single-block'));
+            let stateClass = 'is-available';
+            let topLabel = isSingleMode ? `Class (${formatDurationShort(Math.max(1, timeToMinutes(row.end) - timeToMinutes(row.start)))})` : 'Available';
+            let subLabel = remaining !== null ? `${remaining} left` : (isSingleMode ? `Click to Book ($${selectedLessonPrice.toFixed(2)})` : 'Click Start');
+
+            if (isStart && isEnd) {
+              stateClass = 'is-range-end';
+              topLabel = formatDurationShort(Math.max(1, timeToMinutes(row.end) - timeToMinutes(row.start)));
+              subLabel = `${row.start} \u2013 ${row.end}`;
+            } else if (isStart) {
+              stateClass = 'is-range-start';
+              topLabel = 'Start Time';
+              subLabel = selectedEnd ? row.start : 'Click End';
+            } else if (isEnd) {
+              stateClass = 'is-range-end';
+              topLabel = 'End Time';
+              subLabel = `Until ${row.end}`;
+            } else if (inRange) {
+              stateClass = 'is-in-range';
+              topLabel = 'Included';
+              subLabel = row.start;
+            } else if (!isSingleMode && selectedStart && !selectedEnd && selectedStart.dateKey === dateKey && timeToMinutes(row.start) > timeToMinutes(selectedStart.start)) {
+              subLabel = `End ${row.end}`;
+            }
+
+            cellBtn.className = `booking-sheet-cell-btn ${stateClass}`;
+            cellBtn.innerHTML = `<span>${topLabel}</span><span class="booking-sheet-cell-sub">${subLabel}</span>`;
+            cellBtn.addEventListener('click', () => handleSpreadsheetSlotClick(dateKey, row, gridRows));
           }
-          const slotKey = `${dateKey}-${time}`;
-          const matchingBookings = bookedSlots.filter(slot => slot.key === slotKey && slot.lesson === lessonNameInput.value);
-          const bookedPeople = matchingBookings.reduce((total, slot) => total + (Number(slot.numPeople) || 1), 0);
-          const isBooked = selectedLessonType === 'group'
-            ? bookedPeople >= selectedLessonCapacity
-            : bookedSlots.some(slot => slot.key === slotKey);
-          const inPast = isSlotInPast(dateKey, time);
-          if (inPast) {
-            return; // Skip rendering slots that are in the past
-          }
-          const tooFar = isSlotTooFarInAdvance(dateKey);
 
-          const slot = document.createElement('button');
-          slot.className = `calendar-time-slot ${isBooked ? 'booked' : (tooFar ? 'too-far' : 'available')}`;
-          slot.textContent = selectedLessonType === 'group' && selectedLessonCapacity
-            ? `${time} (${Math.max(0, selectedLessonCapacity - bookedPeople)} left)`
-            : time;
-          slot.disabled = isBooked || tooFar;
-
-          if (selectedSlot && selectedSlot.dateKey === dateKey && selectedSlot.time === time) {
-            slot.classList.add('selected');
-          }
-
-          if (!isBooked && !tooFar) {
-            slot.addEventListener('click', () => selectSlot(dateKey, time, slot));
-          }
-
-          dayColumn.appendChild(slot);
+          td.appendChild(cellBtn);
+          tr.appendChild(td);
         });
 
-        calendarSlots.appendChild(dayColumn);
+        tbody.appendChild(tr);
       });
+
+      table.appendChild(tbody);
+      calendarSlots.appendChild(table);
     }
 
-    let selectedSlot = null;
+    function handleSpreadsheetSlotClick(dateKey, row, gridRows) {
+      const bookedSlots = getBookedSlots();
+      const clickedMin = timeToMinutes(row.start);
+      const isSingleMode = Boolean(row.singleBlock || (selectedLessonSchedule && selectedLessonSchedule.mode === 'single-block'));
 
-    function selectSlot(dateKey, time, element) {
-      // Remove previous selection from all slots
-      document.querySelectorAll('.calendar-time-slot.selected').forEach(el => el.classList.remove('selected'));
+      // Single Class Block mode: one click books the entire fixed multi-hour block
+      if (isSingleMode) {
+        selectedStart = { dateKey, time: row.start, start: row.start, end: row.end, singleBlock: true };
+        selectedEnd = { dateKey, time: row.start, start: row.start, end: row.end, singleBlock: true };
+        selectedRangeSlots = [{ dateKey, time: row.start, start: row.start, end: row.end, singleBlock: true }];
+        selectedSlot = selectedStart;
+        updateBookingRangeUI();
+        renderCalendar(currentWeekStart);
+        return;
+      }
 
-      // Add selection to clicked element
-      element.classList.add('selected');
-      selectedSlot = { dateKey, time };
+      // Start fresh if no start yet, range already complete, different day, or clicked before start
+      if (
+        !selectedStart ||
+        selectedEnd ||
+        selectedStart.dateKey !== dateKey ||
+        clickedMin < timeToMinutes(selectedStart.start)
+      ) {
+        selectedStart = { dateKey, time: row.start, start: row.start, end: row.end };
+        selectedEnd = null;
+        selectedRangeSlots = [];
+        selectedSlot = selectedStart;
+        updateBookingRangeUI();
+        renderCalendar(currentWeekStart);
+        return;
+      }
 
-      // Update selection display
-      const date = new Date(dateKey + 'T00:00:00');
-      const displayDate = date.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
-      document.getElementById('selection-display').textContent = `Selected: ${displayDate} at ${time}`;
-      document.getElementById('confirm-booking').style.display = 'block';
+      // Clicking End Time on the same day (>= start)
+      const rows = gridRows || getActiveLessonGridRows();
+      const startIdx = rows.findIndex(r => r.start === selectedStart.start && r.end === selectedStart.end);
+      const endIdx = rows.findIndex(r => r.start === row.start && r.end === row.end);
+      if (startIdx === -1 || endIdx === -1 || endIdx < startIdx) return;
+
+      const candidateRange = [];
+      for (let i = startIdx; i <= endIdx; i += 1) {
+        const slotRow = rows[i];
+        const check = getSlotAvailability(dateKey, slotRow, bookedSlots);
+        if (check.status !== 'available') {
+          alert(`Cannot book through ${row.end} because ${slotRow.start} is unavailable or already booked. Please choose a contiguous end time.`);
+          return;
+        }
+        candidateRange.push({ dateKey, time: slotRow.start, start: slotRow.start, end: slotRow.end });
+      }
+
+      selectedEnd = { dateKey, time: row.start, start: row.start, end: row.end };
+      selectedRangeSlots = candidateRange;
+      selectedSlot = selectedStart;
+      updateBookingRangeUI();
+      renderCalendar(currentWeekStart);
     }
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -589,7 +895,6 @@
         bookingsList.style.display = 'grid';
 
         const cancelProtectedLessons = ['Strength Training', 'Flexibility & Stretching'];
-        const cancelAccessCode = 'LiaMycIaa123';
 
         // Add event listeners to cancel buttons
         document.querySelectorAll('.cancel-booking-btn').forEach(btn => {
@@ -602,8 +907,8 @@
             }
 
             if (cancelProtectedLessons.includes(booking.lesson)) {
-              const enteredCancelCode = prompt('Enter the owner cancel code to cancel this protected lesson:');
-              if (enteredCancelCode !== cancelAccessCode) {
+              const enteredCancelCode = prompt(`Enter the ${getLessonLocationMeta().shortName} owner code to cancel this protected lesson:`);
+              if (!window.WCGFacility.verifyOwnerCode(getActiveLessonLocationKey(), enteredCancelCode)) {
                 alert('Unauthorized: only the owner can cancel this lesson.');
                 return;
               }
@@ -702,12 +1007,13 @@
 
       if (ownerViewBtn) {
         ownerViewBtn.addEventListener('click', () => {
+          const activeLoc = getActiveLessonLocationKey();
           const enteredCode = ownerCodeInput.value.trim();
-          if (enteredCode !== ownerAccessCode) {
-            alert('Invalid owner code.');
+          if (!window.WCGFacility.authorizeOwner(activeLoc, enteredCode)) {
+            alert(`Invalid owner code for ${getLessonLocationMeta().shortName}.`);
             return;
           }
-          window.location.href = 'admin-bookings.html';
+          window.location.href = getLessonLocationMeta().ownerPage;
         });
       }
 
@@ -751,14 +1057,12 @@
       const bookingTypeRadios = document.querySelectorAll('input[name="booking-type"]');
       currentWeekStart = new Date();
       currentWeekStart.setDate(currentWeekStart.getDate() - currentWeekStart.getDay()); // Start on Sunday
-      const resetAccessCode = 'LiaMycIaa123';
-      const ownerAccessCode = 'LiaMycIaa123';
 
       const resetBookingsBtn = document.getElementById('reset-bookings-btn');
       if (resetBookingsBtn) {
         resetBookingsBtn.addEventListener('click', () => {
-          const enteredCode = prompt('Enter the owner reset code to clear all bookings:');
-          if (enteredCode !== resetAccessCode) {
+          const enteredCode = prompt(`Enter the ${getLessonLocationMeta().shortName} owner code to clear all bookings:`);
+          if (!window.WCGFacility.verifyOwnerCode(getActiveLessonLocationKey(), enteredCode)) {
             alert('Unauthorized: only the owner can reset bookings.');
             return;
           }
@@ -773,38 +1077,52 @@
       bookingTypeRadios.forEach(radio => {
         radio.addEventListener('change', () => {
           weeksSelector.style.display = radio.value === 'weekly' ? 'block' : 'none';
+          updateBookingRangeUI();
         });
       });
 
-      // Custom lessons persisted by owner (localStorage)
+      const numWeeksInput = document.getElementById('num-weeks');
+      if (numWeeksInput) {
+        numWeeksInput.addEventListener('input', updateBookingRangeUI);
+      }
+
+      const clearSelectionBtn = document.getElementById('clear-slot-selection');
+      if (clearSelectionBtn) {
+        clearSelectionBtn.addEventListener('click', () => {
+          resetRangeSelection();
+          renderCalendar(currentWeekStart);
+        });
+      }
+
+      // Custom lessons persisted per facility (localStorage)
       function getCustomLessons() {
-        try { return JSON.parse(localStorage.getItem('customLessons') || '[]'); } catch (e) { return []; }
+        return window.WCGFacility.getCustomLessons(getActiveLessonLocationKey());
       }
 
       function setCustomLessons(list) {
-        localStorage.setItem('customLessons', JSON.stringify(list || []));
+        window.WCGFacility.setCustomLessons(getActiveLessonLocationKey(), list);
       }
 
       function createLessonCard(lesson) {
         const article = document.createElement('article');
         article.className = 'product-card';
         article.innerHTML = `
-          <div class="product-image"><img src="${lesson.img || 'public/images/sample-1.jpg'}" alt="${escapeHtml(lesson.name)}" loading="lazy"></div>
+          <div class="product-image"><img src="${lesson.img || 'public/images/gym-rec.jpg'}" alt="${escapeHtml(lesson.name)}" loading="lazy"></div>
           <div class="product-info">
             <h3>${escapeHtml(lesson.name)}</h3>
             <div class="pricing-badge-container" style="display:flex;flex-direction:column;gap:0.5rem;margin:0.5rem 0 1rem 0;">
               <div style="display:flex;justify-content:space-between;align-items:center;background:rgba(79,70,229,0.04);padding:0.5rem 0.75rem;border-radius:8px;border:1px solid rgba(79,70,229,0.08);">
-                <span style="font-weight:600;font-size:0.85rem;color:var(--text-dark);">Price</span>
+                <span style="font-weight:600;font-size:0.85rem;color:var(--text-dark);">${(lesson.type === 'clinic' || lesson.scheduleMode === 'single-block') ? 'Class Price' : 'Price / hr'}</span>
                 <span style="font-weight:800;font-size:1rem;color:var(--primary);">$${parseFloat(lesson.price || 0).toFixed(2)}</span>
               </div>
             </div>
             <p>${escapeHtml(lesson.desc || '')}</p>
-            <p><strong>${lesson.type === 'clinic' ? 'Clinic' : 'Format'}:</strong> ${lesson.type === 'clinic' ? 'In Person' : (lesson.delivery === 'in-person' ? 'In Person' : 'Online')}</p>
+            <p><strong>${lesson.type === 'clinic' ? 'Clinic' : 'Format'}:</strong> ${lesson.type === 'clinic' ? 'In Person' : (lesson.delivery === 'in-person' ? 'In Person' : 'Online')}${lesson.scheduleMode === 'single-block' ? ' &middot; Single Class Block' : ''}</p>
             ${lesson.location ? `<p><strong>Location:</strong> ${escapeHtml(lesson.location)}</p>` : ''}
             ${lesson.type === 'clinic' && lesson.clinicDate ? `<p><strong>When:</strong> ${escapeHtml(lesson.clinicDate)} at ${escapeHtml(lesson.clinicStartTime)} - ${escapeHtml(lesson.clinicEndTime)}</p>` : ''}
-            ${lesson.type !== 'clinic' && lesson.weeklyDays?.length ? `<p><strong>Weekly:</strong> ${lesson.weeklyDays.map(day => ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][day]).join(', ')} at ${escapeHtml(lesson.weeklyStartTime)}</p>` : ''}
+            ${lesson.type !== 'clinic' && lesson.weeklyDays?.length ? `<p><strong>Weekly:</strong> ${lesson.weeklyDays.map(day => ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][day]).join(', ')} at ${escapeHtml(lesson.weeklyStartTime)} &ndash; ${escapeHtml(lesson.weeklyEndTime)}</p>` : ''}
             ${lesson.type === 'group' ? `<p><strong>Capacity:</strong> ${Number(lesson.maxParticipants || 0)} people per class</p>` : ''}
-            <button class="lesson-book" type="button" data-id="${escapeHtml(lesson.id)}" data-name="${escapeHtml(lesson.name)}" data-price="${parseFloat(lesson.price||0).toFixed(2)}" data-type="${escapeHtml(lesson.type || 'lesson')}" data-capacity="${lesson.maxParticipants || ''}" data-delivery="${escapeHtml(lesson.delivery || (lesson.type === 'clinic' ? 'in-person' : 'online'))}" data-location="${escapeHtml(lesson.location || '')}" data-clinic-date="${escapeHtml(lesson.clinicDate || '')}" data-clinic-start="${escapeHtml(lesson.clinicStartTime || '')}" data-clinic-end="${escapeHtml(lesson.clinicEndTime || '')}" data-weekly-days="${escapeHtml(JSON.stringify(lesson.weeklyDays || []))}" data-weekly-start="${escapeHtml(lesson.weeklyStartTime || '')}" data-weekly-end="${escapeHtml(lesson.weeklyEndTime || '')}" data-expires-at="${lesson.expiresAt || ''}">Book Now</button>
+            <button class="lesson-book" type="button" data-id="${escapeHtml(lesson.id)}" data-name="${escapeHtml(lesson.name)}" data-price="${parseFloat(lesson.price||0).toFixed(2)}" data-type="${escapeHtml(lesson.type || 'lesson')}" data-capacity="${lesson.maxParticipants || ''}" data-delivery="${escapeHtml(lesson.delivery || (lesson.type === 'clinic' ? 'in-person' : 'online'))}" data-location="${escapeHtml(lesson.location || '')}" data-clinic-date="${escapeHtml(lesson.clinicDate || '')}" data-clinic-start="${escapeHtml(lesson.clinicStartTime || '')}" data-clinic-end="${escapeHtml(lesson.clinicEndTime || '')}" data-weekly-days="${escapeHtml(JSON.stringify(lesson.weeklyDays || []))}" data-weekly-start="${escapeHtml(lesson.weeklyStartTime || '')}" data-weekly-end="${escapeHtml(lesson.weeklyEndTime || '')}" data-weekly-by-day="${escapeHtml(lesson.weeklyScheduleByDay ? JSON.stringify(lesson.weeklyScheduleByDay) : '')}" data-schedule-mode="${escapeHtml(lesson.scheduleMode || 'slotted')}" data-slot-step="${lesson.slotStepMinutes || 60}" data-expires-at="${lesson.expiresAt || ''}">Book Now</button>
           </div>
         `;
         return article;
@@ -816,38 +1134,114 @@
 
       function renderCustomLessons() {
         const grid = document.querySelector('.products-grid');
+        const quickSelect = document.getElementById('lesson-quick-select');
+        const quickBtn = document.getElementById('lesson-quick-book-btn');
         if (!grid) return;
         const now = Date.now();
+        const meta = getLessonLocationMeta();
         const list = getCustomLessons().filter(lesson => !lesson.expiresAt || lesson.expiresAt > now);
-        // Remove previously rendered custom markers
-        Array.from(grid.querySelectorAll('[data-custom="true"]')).forEach(el => el.remove());
+        grid.innerHTML = '';
+
+        if (quickSelect) {
+          quickSelect.innerHTML = `<option value="">-- Select a lesson (${list.length} available) --</option>`;
+          list.forEach(lesson => {
+            const opt = document.createElement('option');
+            opt.value = lesson.id || lesson.name;
+            opt.textContent = `${lesson.name} ($${parseFloat(lesson.price || 0).toFixed(2)})`;
+            quickSelect.appendChild(opt);
+          });
+          if (quickBtn) quickBtn.style.display = 'none';
+        }
+
+        if (list.length === 0) {
+          grid.innerHTML = `<div style="grid-column: 1 / -1; padding: 1.5rem; border: 1px dashed var(--border-color); border-radius: var(--radius-md); color: var(--text-muted);">No lessons are currently posted for <strong>${escapeHtml(meta.shortName)}</strong>. Call ${escapeHtml(meta.phone)} or add lessons in the <a href="${escapeHtml(meta.ownerPage)}">${escapeHtml(meta.portalTitle)}</a>.</div>`;
+          return;
+        }
         list.forEach(lesson => {
           const card = createLessonCard(lesson);
           card.setAttribute('data-custom', 'true');
           grid.appendChild(card);
-          // attach booking handler for this card
           const btn = card.querySelector('.lesson-book');
           if (btn) attachBookHandler(btn);
         });
+
+        // If navigated via Coaching -> All Lessons dropdown (?lesson=...), highlight & open matching lesson
+        try {
+          const requestedLesson = new URLSearchParams(window.location.search).get('lesson');
+          if (requestedLesson && !window.__wcgLessonAutoOpened) {
+            const matchBtn = Array.from(grid.querySelectorAll('.lesson-book')).find(b => b.dataset.id === requestedLesson || b.dataset.name === requestedLesson);
+            if (matchBtn) {
+              window.__wcgLessonAutoOpened = true;
+              if (quickSelect) {
+                quickSelect.value = matchBtn.dataset.id || matchBtn.dataset.name;
+                if (quickBtn) quickBtn.style.display = 'inline-flex';
+              }
+              matchBtn.closest('.product-card')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              matchBtn.click();
+            }
+          }
+        } catch (e) {}
       }
+
+      const quickSelectEl = document.getElementById('lesson-quick-select');
+      const quickBookBtnEl = document.getElementById('lesson-quick-book-btn');
+      if (quickSelectEl) {
+        quickSelectEl.addEventListener('change', () => {
+          if (quickBookBtnEl) quickBookBtnEl.style.display = quickSelectEl.value ? 'inline-flex' : 'none';
+        });
+      }
+      if (quickBookBtnEl && quickSelectEl) {
+        quickBookBtnEl.addEventListener('click', () => {
+          const val = quickSelectEl.value;
+          const matchBtn = Array.from(document.querySelectorAll('.products-grid .lesson-book')).find(b => b.dataset.id === val || b.dataset.name === val);
+          if (matchBtn) matchBtn.click();
+        });
+      }
+
+      function applyLessonLocation(locKey) {
+        const key = window.WCGFacility.normalizeLocation(locKey);
+        localStorage.setItem('wcgSelectedLocation', key);
+        const info = window.WCGFacility.getMeta(key);
+        const titleEl = document.getElementById('lesson-location-title');
+        const detailsEl = document.getElementById('lesson-location-details');
+        if (titleEl) titleEl.textContent = info.fullName;
+        if (detailsEl) detailsEl.textContent = `${info.address} · ${info.phone}`;
+        document.querySelectorAll('[data-lesson-location]').forEach(btn => {
+          const isActive = btn.dataset.lessonLocation === key;
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        });
+        const ownerAccessTitle = document.querySelector('#owner-access h2');
+        if (ownerAccessTitle) ownerAccessTitle.textContent = `${info.shortName} Owner Access`;
+        const ownerAccessHelp = document.getElementById('owner-access-help');
+        if (ownerAccessHelp) ownerAccessHelp.textContent = `Enter the ${info.shortName} owner code to open the ${info.portalTitle}:`;
+        selectedSlot = null;
+        renderCustomLessons();
+      }
+
+      applyLessonLocation(getActiveLessonLocationKey());
+      document.querySelectorAll('[data-lesson-location]').forEach(btn => {
+        btn.addEventListener('click', () => applyLessonLocation(btn.dataset.lessonLocation));
+      });
 
       function attachBookHandler(btn) {
         btn.addEventListener('click', () => {
           lessonNameInput.value = btn.dataset.name;
           selectedLessonPrice = parseFloat(btn.dataset.price) || 45.00;
           selectedLessonExpiresAt = btn.dataset.expiresAt ? Number(btn.dataset.expiresAt) : null;
-          selectedLessonLocation = btn.dataset.location || '';
+          selectedLessonLocation = btn.dataset.location || getLessonLocationMeta().address;
           selectedLessonDelivery = btn.dataset.delivery || 'online';
           selectedLessonType = btn.dataset.type || 'lesson';
           selectedLessonCapacity = btn.dataset.capacity ? Number(btn.dataset.capacity) : null;
+          activeSlotStepMinutes = Number(btn.dataset.slotStep) || 60;
           selectedLessonSchedule = {
             days: JSON.parse(btn.dataset.weeklyDays || '[]'),
             start: btn.dataset.weeklyStart,
-            end: btn.dataset.weeklyEnd
+            end: btn.dataset.weeklyEnd,
+            byDay: btn.dataset.weeklyByDay ? JSON.parse(btn.dataset.weeklyByDay) : null,
+            mode: btn.dataset.scheduleMode || 'slotted'
           };
-          selectedSlot = null;
-          confirmBtn.style.display = 'none';
-          document.getElementById('selection-display').textContent = '';
+          resetRangeSelection();
 
           const bookingTypeSelector = document.querySelector('.booking-type-selector');
           const calendarWrapper = document.querySelector('.calendar-wrapper');
@@ -857,8 +1251,13 @@
             document.querySelector('input[name="booking-type"][value="one-time"]').checked = true;
             selectedSlot = {
               dateKey: btn.dataset.clinicDate,
-              time: formatClinicTime(btn.dataset.clinicStart)
+              time: formatClinicTime(btn.dataset.clinicStart),
+              start: formatClinicTime(btn.dataset.clinicStart),
+              end: formatClinicTime(btn.dataset.clinicEnd)
             };
+            selectedStart = selectedSlot;
+            selectedEnd = { dateKey: btn.dataset.clinicDate, time: formatClinicTime(btn.dataset.clinicEnd), start: formatClinicTime(btn.dataset.clinicStart), end: formatClinicTime(btn.dataset.clinicEnd) };
+            selectedRangeSlots = [selectedSlot];
             document.getElementById('selection-display').textContent = `Clinic: ${selectedSlot.dateKey} at ${selectedSlot.time} - ${formatClinicTime(btn.dataset.clinicEnd)}`;
             confirmBtn.style.display = 'block';
           } else {
@@ -882,7 +1281,7 @@
       if (ownerAddBtn) {
         ownerAddBtn.addEventListener('click', () => {
           const enteredCode = ownerCodeInput.value.trim();
-          if (enteredCode !== ownerAccessCode) { alert('Invalid owner code.'); return; }
+          if (!window.WCGFacility.verifyOwnerCode(getActiveLessonLocationKey(), enteredCode)) { alert('Invalid owner code.'); return; }
           if (ownerAddModal) ownerAddModal.style.display = 'block';
         });
       }
@@ -913,7 +1312,7 @@
             reader.onload = function(evt) { saveWithImage(evt.target.result); };
             reader.readAsDataURL(fileInput.files[0]);
           } else {
-            saveWithImage('public/images/sample-1.jpg');
+            saveWithImage('public/images/gym-rec.jpg');
           }
         });
       }
@@ -929,18 +1328,19 @@
           lessonNameInput.value = btn.dataset.name;
           selectedLessonPrice = parseFloat(btn.dataset.price) || 45.00;
           selectedLessonExpiresAt = btn.dataset.expiresAt ? Number(btn.dataset.expiresAt) : null;
-          selectedLessonLocation = btn.dataset.location || '';
+          selectedLessonLocation = btn.dataset.location || getLessonLocationMeta().address;
           selectedLessonDelivery = btn.dataset.delivery || 'online';
           selectedLessonType = btn.dataset.type || 'lesson';
           selectedLessonCapacity = btn.dataset.capacity ? Number(btn.dataset.capacity) : null;
+          activeSlotStepMinutes = Number(btn.dataset.slotStep) || 60;
           selectedLessonSchedule = {
             days: JSON.parse(btn.dataset.weeklyDays || '[]'),
             start: btn.dataset.weeklyStart,
-            end: btn.dataset.weeklyEnd
+            end: btn.dataset.weeklyEnd,
+            byDay: btn.dataset.weeklyByDay ? JSON.parse(btn.dataset.weeklyByDay) : null,
+            mode: btn.dataset.scheduleMode || 'slotted'
           };
-          selectedSlot = null;
-          confirmBtn.style.display = 'none';
-          document.getElementById('selection-display').textContent = '';
+          resetRangeSelection();
 
           const bookingTypeSelector = document.querySelector('.booking-type-selector');
           const calendarWrapper = document.querySelector('.calendar-wrapper');
@@ -950,8 +1350,13 @@
             document.querySelector('input[name="booking-type"][value="one-time"]').checked = true;
             selectedSlot = {
               dateKey: btn.dataset.clinicDate,
-              time: formatClinicTime(btn.dataset.clinicStart)
+              time: formatClinicTime(btn.dataset.clinicStart),
+              start: formatClinicTime(btn.dataset.clinicStart),
+              end: formatClinicTime(btn.dataset.clinicEnd)
             };
+            selectedStart = selectedSlot;
+            selectedEnd = { dateKey: btn.dataset.clinicDate, time: formatClinicTime(btn.dataset.clinicEnd), start: formatClinicTime(btn.dataset.clinicStart), end: formatClinicTime(btn.dataset.clinicEnd) };
+            selectedRangeSlots = [selectedSlot];
             document.getElementById('selection-display').textContent = `Clinic: ${selectedSlot.dateKey} at ${selectedSlot.time} - ${formatClinicTime(btn.dataset.clinicEnd)}`;
             confirmBtn.style.display = 'block';
           } else {
@@ -995,10 +1400,37 @@
         renderCalendar(currentWeekStart);
       });
 
+      const thisWeekBtn = document.getElementById('this-week');
+      if (thisWeekBtn) {
+        thisWeekBtn.addEventListener('click', () => {
+          currentWeekStart = new Date();
+          currentWeekStart.setDate(currentWeekStart.getDate() - currentWeekStart.getDay());
+          currentWeekStart.setHours(0, 0, 0, 0);
+          renderCalendar(currentWeekStart);
+        });
+      }
+
       nextWeekBtn.addEventListener('click', () => {
         currentWeekStart.setDate(currentWeekStart.getDate() + 7);
         renderCalendar(currentWeekStart);
       });
+
+      const bookingWeekJump = document.getElementById('booking-week-jump');
+      if (bookingWeekJump) {
+        bookingWeekJump.addEventListener('change', (e) => {
+          if (!e.target.value) return;
+          const picked = new Date(`${e.target.value}T00:00:00`);
+          if (Number.isNaN(picked.getTime())) return;
+          const thisWeekStart = new Date();
+          thisWeekStart.setDate(thisWeekStart.getDate() - thisWeekStart.getDay());
+          thisWeekStart.setHours(0, 0, 0, 0);
+          const pickedWeekStart = new Date(picked);
+          pickedWeekStart.setDate(pickedWeekStart.getDate() - pickedWeekStart.getDay());
+          pickedWeekStart.setHours(0, 0, 0, 0);
+          currentWeekStart = pickedWeekStart < thisWeekStart ? thisWeekStart : pickedWeekStart;
+          renderCalendar(currentWeekStart);
+        });
+      }
 
       // Close modal
       closeBtn.addEventListener('click', () => {
@@ -1034,8 +1466,8 @@
 
       // Handle booking confirmation
       confirmBtn.addEventListener('click', () => {
-        if (!selectedSlot) {
-          alert('Please select a time slot');
+        if (!selectedSlot || (selectedLessonType !== 'clinic' && (!selectedStart || !selectedEnd || !selectedRangeSlots.length))) {
+          alert('Please select both a start time and an end time.');
           return;
         }
         // Use logged-in user info when available; otherwise read from inputs
@@ -1073,20 +1505,25 @@
 
       function completeBooking(lessonName, bookingType, numWeeks, bookerName, bookerEmail, bookerPhone, promoCode) {
         const bookedSlots = getBookedSlots();
-        const bookingReference = `APEX-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
+        const bookingReference = `WCG-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
         const limitDate = new Date();
         limitDate.setMonth(limitDate.getMonth() + 3);
         limitDate.setHours(23, 59, 59, 999);
         const numPeople = parseInt(document.getElementById('num-people').value, 10) || 1;
         const pricePerPerson = selectedLessonPrice;
 
+        const slotsToBook = selectedRangeSlots.length ? selectedRangeSlots : [selectedSlot];
+        const slotsCount = slotsToBook.length;
+
         if (selectedLessonType === 'group' && selectedLessonCapacity) {
-          const bookedPeople = bookedSlots
-            .filter(slot => slot.key === `${selectedSlot.dateKey}-${selectedSlot.time}` && slot.lesson === lessonName)
-            .reduce((total, slot) => total + (Number(slot.numPeople) || 1), 0);
-          if (bookedPeople + numPeople > selectedLessonCapacity) {
-            alert(`This group class has only ${Math.max(0, selectedLessonCapacity - bookedPeople)} spot(s) left.`);
-            return;
+          for (const item of slotsToBook) {
+            const bookedPeople = bookedSlots
+              .filter(slot => slot.key === `${item.dateKey}-${item.time}` && slot.lesson === lessonName)
+              .reduce((total, slot) => total + (Number(slot.numPeople) || 1), 0);
+            if (bookedPeople + numPeople > selectedLessonCapacity) {
+              alert(`The ${item.time} slot only has ${Math.max(0, selectedLessonCapacity - bookedPeople)} spot(s) left.`);
+              return;
+            }
           }
         }
 
@@ -1114,11 +1551,24 @@
           }
         }
 
+        const totalBookedMinutes = slotsToBook.reduce((sum, s) => {
+          const endM = s.end ? timeToMinutes(s.end) : (timeToMinutes(s.time) + 60);
+          return sum + Math.max(1, endM - timeToMinutes(s.time));
+        }, 0);
         const weeksCount = bookingType === 'weekly' ? (parseInt(numWeeks) || 4) : 1;
-        const baseTotal = pricePerPerson * numPeople * weeksCount;
+        const isFlatBlock = Boolean((selectedLessonSchedule && selectedLessonSchedule.mode === 'single-block') || slotsToBook.some(s => s.singleBlock) || selectedLessonType === 'clinic');
+        const baseTotal = isFlatBlock
+          ? pricePerPerson * numPeople * weeksCount
+          : pricePerPerson * (totalBookedMinutes / 60) * numPeople * weeksCount;
         const promoTotals = calculateLessonTotals(baseTotal, promoCode);
         const totalToPay = promoTotals.finalTotal;
         const displayDate = new Date(selectedSlot.dateKey + 'T00:00:00').toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+        const startTimeLabel = slotsToBook[0].start || slotsToBook[0].time;
+        const lastSlot = slotsToBook[slotsToBook.length - 1];
+        const endTimeLabel = selectedLessonType === 'clinic' && selectedEnd
+          ? (selectedEnd.end || selectedEnd.time)
+          : (lastSlot.end || addMinutesToTimeLabel(lastSlot.time, activeSlotStepMinutes || 60));
+        const timeRangeLabel = `${startTimeLabel} \u2013 ${endTimeLabel} (${formatDurationShort(totalBookedMinutes)})`;
 
         if (promoCode && !promoTotals.isValidPromo) {
           alert('That promo code is not active.');
@@ -1129,152 +1579,134 @@
         confirmBtn.disabled = true;
         confirmBtn.textContent = 'Confirming...';
 
-        const formData = {
-          _subject: `APEX GYM Booking Details - ${lessonName}`,
-          _replyto: bookerEmail,
-          _autoresponse: `Your APEX GYM booking is confirmed.\n\nLesson or clinic: ${lessonName}\nFormat: ${selectedLessonDelivery === 'in-person' ? 'In Person' : 'Online'}\nDate: ${displayDate}\nTime: ${selectedSlot.time}\nLocation: ${selectedLessonLocation || 'Online meeting link will be provided'}\nTotal: $${totalToPay.toFixed(2)}\n\nPlease contact APEX GYM if you need to change your booking.`,
-          bookingType: 'Coaching Lesson Reservation',
-          lessonName: lessonName,
-          date: displayDate,
-          time: selectedSlot.time,
-          duration: bookingType === 'weekly' ? `Weekly for ${numWeeks} weeks` : 'One-Time',
-          name: bookerName,
-          email: bookerEmail,
-          phone: bookerPhone,
-          location: selectedLessonLocation || 'Not specified',
-          delivery: selectedLessonDelivery,
-          attendees: numPeople,
-          pricePerLesson: `$${pricePerPerson.toFixed(2)}`,
-          totalPrice: `$${totalToPay.toFixed(2)}`,
-          promoCode: promoCode || 'None',
-          discountAmount: `$${promoTotals.discountAmount.toFixed(2)}`
-        };
-
-        fetch('https://formspree.io/f/mgojroae', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
-          body: JSON.stringify(formData)
-        })
-        .then(response => {
-          if (response.ok) {
-            if (bookingType === 'one-time') {
-              const slotKey = `${selectedSlot.dateKey}-${selectedSlot.time}`;
+        try {
+          if (bookingType === 'one-time') {
+            slotsToBook.forEach(item => {
+              const slotMins = item.end ? Math.max(1, timeToMinutes(item.end) - timeToMinutes(item.time)) : 60;
+              const slotPrice = (isFlatBlock || item.singleBlock)
+                ? Number((pricePerPerson / slotsToBook.length).toFixed(2))
+                : Number((pricePerPerson * (slotMins / 60)).toFixed(2));
+              const slotKey = `${item.dateKey}-${item.time}`;
               bookedSlots.push({
                 key: slotKey,
                 lesson: lessonName,
-                date: selectedSlot.dateKey,
-                time: selectedSlot.time,
+                date: item.dateKey,
+                time: item.time,
+                endTime: item.end || addMinutesToTimeLabel(item.time, slotMins),
+                durationMinutes: slotMins,
+                timeRange: timeRangeLabel,
                 type: 'one-time',
                 reference: bookingReference,
                 bookerName: bookerName,
                 bookerEmail: bookerEmail,
                 bookerPhone: bookerPhone,
-                location: selectedLessonLocation || '',
+                location: selectedLessonLocation || getLessonLocationMeta().address,
                 delivery: selectedLessonDelivery,
                 numPeople: numPeople,
                 promoCode: promoCode,
-                price: pricePerPerson,
+                price: slotPrice,
                 bookedAt: new Date().toISOString()
               });
-            } else if (bookingType === 'weekly') {
-              const weeks = parseInt(numWeeks) || 4;
-              const tempSlots = [];
+            });
+          } else if (bookingType === 'weekly') {
+            const weeks = parseInt(numWeeks) || 4;
+            const tempSlots = [];
 
-              for (let i = 0; i < weeks; i++) {
-                const recurringDate = new Date(selectedSlot.dateKey + 'T00:00:00');
-                recurringDate.setDate(recurringDate.getDate() + (i * 7));
-                const recurringDateKey = formatDateKey(recurringDate);
-                const recurringSlotKey = `${recurringDateKey}-${selectedSlot.time}`;
+            for (let i = 0; i < weeks; i++) {
+              const recurringDate = new Date(selectedSlot.dateKey + 'T00:00:00');
+              recurringDate.setDate(recurringDate.getDate() + (i * 7));
+              const recurringDateKey = formatDateKey(recurringDate);
 
+              slotsToBook.forEach(item => {
+                const slotMins = item.end ? Math.max(1, timeToMinutes(item.end) - timeToMinutes(item.time)) : 60;
+                const slotPrice = (isFlatBlock || item.singleBlock)
+                  ? Number((pricePerPerson / slotsToBook.length).toFixed(2))
+                  : Number((pricePerPerson * (slotMins / 60)).toFixed(2));
+                const recurringSlotKey = `${recurringDateKey}-${item.time}`;
                 tempSlots.push({
                   key: recurringSlotKey,
                   lesson: lessonName,
                   date: recurringDateKey,
-                  time: selectedSlot.time,
+                  time: item.time,
+                  endTime: item.end || addMinutesToTimeLabel(item.time, slotMins),
+                  durationMinutes: slotMins,
+                  timeRange: timeRangeLabel,
                   type: 'weekly',
                   reference: bookingReference,
                   bookerName: bookerName,
                   bookerEmail: bookerEmail,
                   bookerPhone: bookerPhone,
-                  location: selectedLessonLocation || '',
+                  location: selectedLessonLocation || getLessonLocationMeta().address,
                   delivery: selectedLessonDelivery,
                   numPeople: numPeople,
                   promoCode: promoCode,
-                  price: pricePerPerson,
+                  price: slotPrice,
                   bookedAt: new Date().toISOString()
                 });
-              }
-
-              bookedSlots.push(...tempSlots);
+              });
             }
 
-            setBookedSlots(bookedSlots);
-            bookingModal.style.display = 'none';
-
-            // Generate dates for Calendar Event
-            const startEventDate = getLessonDateTime(selectedSlot.dateKey, selectedSlot.time);
-            const durationMinutes = lessonName.includes('Flexibility') ? 45 : 60;
-            const endEventDate = new Date(startEventDate.getTime() + durationMinutes * 60 * 1000);
-            
-            const eventSubject = `APEX GYM - ${lessonName} Private Lesson`;
-            const eventDescription = `Hello ${bookerName}! Here is the Google Meet link for your private training session with APEX GYM: https://meet.google.com/orh-dtwh-wcr. Excited to train with you!`;
-            const eventLocation = selectedLessonLocation || 'https://meet.google.com/orh-dtwh-wcr';
-
-            // Google Calendar link
-            const googleUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(eventSubject)}&dates=${formatGoogleCalendarDate(startEventDate)}/${formatGoogleCalendarDate(endEventDate)}&details=${encodeURIComponent(eventDescription)}&location=${encodeURIComponent(eventLocation)}`;
-            document.getElementById('calendar-google-btn').href = googleUrl;
-
-            // .ics click listener
-            const icsBtn = document.getElementById('calendar-ics-btn');
-            // Clean up any existing listeners by cloning button
-            const newIcsBtn = icsBtn.cloneNode(true);
-            icsBtn.parentNode.replaceChild(newIcsBtn, icsBtn);
-            newIcsBtn.addEventListener('click', () => {
-              downloadICSFile(eventSubject, eventDescription, eventLocation, startEventDate, endEventDate);
-            });
-
-            // Render success modal details
-            const successDetails = document.getElementById('success-details');
-            successDetails.innerHTML = `
-              <strong>Lesson:</strong> ${lessonName}<br>
-              <strong>Date:</strong> ${displayDate}<br>
-              <strong>Time:</strong> ${selectedSlot.time}<br>
-              <strong>Type:</strong> ${bookingType === 'weekly' ? `Weekly for ${numWeeks} weeks` : 'One-Time'}<br>
-              <strong>Booking Reference:</strong> ${bookingReference}<br>
-              <strong>Name:</strong> ${bookerName}<br>
-              <strong>Email:</strong> ${bookerEmail}<br>
-              <strong>Phone:</strong> ${bookerPhone}<br>
-              ${selectedLessonLocation ? `<strong>Location:</strong> ${selectedLessonLocation}<br>` : ''}
-              <strong>Format:</strong> ${selectedLessonDelivery === 'in-person' ? 'In Person' : 'Online'}<br>
-              <strong>Promo Code:</strong> ${promoCode || 'None'}<br>
-              <strong>Discount Applied:</strong> ${promoTotals.discountAmount > 0 ? `-$${promoTotals.discountAmount.toFixed(2)}` : '$0.00'}<br>
-              <strong>Final Amount:</strong> $${totalToPay.toFixed(2)}
-            `;
-
-            document.getElementById('success-warning').innerHTML = `
-              ⚠️ IMPORTANT: Your private lesson will be deleted if you don't pay <strong>$${totalToPay.toFixed(2)}</strong> in the next 60 minutes. Please pay via Venmo.<br>Excited to work with you soon!
-            `;
-
-            document.getElementById('success-modal').style.display = 'block';
-          } else {
-            throw new Error('Formspree response not OK');
+            bookedSlots.push(...tempSlots);
           }
-        })
-        .catch(error => {
+
+          setBookedSlots(bookedSlots);
+          bookingModal.style.display = 'none';
+
+          // Generate dates for Calendar Event
+          const startEventDate = getLessonDateTime(selectedSlot.dateKey, startTimeLabel);
+          const durationMinutes = totalBookedMinutes || 60;
+          const endEventDate = new Date(startEventDate.getTime() + durationMinutes * 60 * 1000);
+          
+          const eventSubject = `World Class Gymnastics - ${lessonName} Private Lesson`;
+          const eventDescription = `Hello ${bookerName}! Here are the details for your training session with World Class Gymnastics (${getLessonLocationMeta().address}). Excited to train with you!`;
+          const eventLocation = selectedLessonLocation || getLessonLocationMeta().address;
+
+          // Google Calendar link
+          const googleUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(eventSubject)}&dates=${formatGoogleCalendarDate(startEventDate)}/${formatGoogleCalendarDate(endEventDate)}&details=${encodeURIComponent(eventDescription)}&location=${encodeURIComponent(eventLocation)}`;
+          document.getElementById('calendar-google-btn').href = googleUrl;
+
+          // .ics click listener
+          const icsBtn = document.getElementById('calendar-ics-btn');
+          // Clean up any existing listeners by cloning button
+          const newIcsBtn = icsBtn.cloneNode(true);
+          icsBtn.parentNode.replaceChild(newIcsBtn, icsBtn);
+          newIcsBtn.addEventListener('click', () => {
+            downloadICSFile(eventSubject, eventDescription, eventLocation, startEventDate, endEventDate);
+          });
+
+          // Render success modal details
+          const successDetails = document.getElementById('success-details');
+          successDetails.innerHTML = `
+            <strong>Lesson:</strong> ${lessonName}<br>
+            <strong>Date:</strong> ${displayDate}<br>
+            <strong>Time:</strong> ${timeRangeLabel}<br>
+            <strong>Type:</strong> ${bookingType === 'weekly' ? `Weekly for ${numWeeks} weeks` : 'One-Time'}<br>
+            <strong>Booking Reference:</strong> ${bookingReference}<br>
+            <strong>Name:</strong> ${bookerName}<br>
+            <strong>Email:</strong> ${bookerEmail}<br>
+            <strong>Phone:</strong> ${bookerPhone}<br>
+            <strong>Location:</strong> ${selectedLessonLocation || getLessonLocationMeta().address}<br>
+            <strong>Format:</strong> ${selectedLessonDelivery === 'in-person' ? 'In Person' : 'Online'}<br>
+            <strong>Promo Code:</strong> ${promoCode || 'None'}<br>
+            <strong>Discount Applied:</strong> ${promoTotals.discountAmount > 0 ? `-$${promoTotals.discountAmount.toFixed(2)}` : '$0.00'}<br>
+            <strong>Final Amount:</strong> $${totalToPay.toFixed(2)}
+          `;
+
+          document.getElementById('success-warning').innerHTML = `
+            ⚠️ IMPORTANT: Your private lesson will be deleted if you don't pay <strong>$${totalToPay.toFixed(2)}</strong> in the next 60 minutes. Please pay via Venmo.<br>Excited to work with you soon!
+          `;
+
+          document.getElementById('success-modal').style.display = 'block';
+        } catch (error) {
           console.error('Failed to save booking:', error);
           alert('There was a problem confirming your booking. Please try again.');
-        })
-        .finally(() => {
+        } finally {
           confirmBtn.disabled = false;
           confirmBtn.textContent = originalConfirmText;
-        });
+        }
       }
     });
   </script>
-  <script src="src/templates.js"></script>
   <script type="module" src="/src/auth.js"></script>
   <script src="src/script.js"></script>
 </body>

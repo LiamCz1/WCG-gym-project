@@ -1,16 +1,15 @@
 import { test, expect } from '../fixtures/test-fixtures';
 
-test.describe('Google auth configuration', () => {
-  test('uses a configurable client ID instead of a hardcoded OAuth credential', async ({ page }) => {
+test.describe('Member authentication pages', () => {
+  test('login and signup pages use email/password only without Google Sign-In', async ({ page }) => {
     await page.goto('/login.html');
+    await expect(page.locator('#login-form')).toBeVisible();
+    await expect(page.locator('#login-method-google')).toHaveCount(0);
+    await expect(page.locator('#login-google-container')).toHaveCount(0);
 
-    const scriptText = await page.evaluate(() => {
-      return Array.from(document.querySelectorAll('script'))
-        .map(script => script.textContent || '')
-        .join('\n');
-    });
-
-    expect(scriptText).toContain('GOOGLE_CLIENT_ID');
-    expect(scriptText).not.toContain('1028753478315-uiopbg7e2osj31mopfrkhu1ld51h4jd7.apps.googleusercontent.com');
+    await page.goto('/signup.html');
+    await expect(page.locator('#signup-form')).toBeVisible();
+    await expect(page.locator('#signup-method-google')).toHaveCount(0);
+    await expect(page.locator('#signup-google-container')).toHaveCount(0);
   });
 });

@@ -1,97 +1,318 @@
-// Check theme on initial load to prevent screen flash - default to dark
+// Always ensure light academy theme (no dark option)
 (function() {
-  const savedTheme = localStorage.getItem('theme') || 'dark';
-  document.documentElement.setAttribute('data-theme', savedTheme);
+  document.documentElement.setAttribute('data-theme', 'light');
+  try {
+    localStorage.removeItem('theme');
+    localStorage.removeItem('wcgAcademyTheme');
+  } catch (e) {}
 })();
 
-// Collection Database
-const collectionData = {
-  gear: [
-    {
-      name: "Balance Beam Trainer",
-      price: 79.99,
-      desc: "Portable foam balance beam for home practice.",
-      badge: "Best Seller",
-      img: "public/images/balance_beam.png",
-      actionUrl: "product.html"
-    },
-    {
-      name: "Gymnastics Grips",
-      price: 24.99,
-      desc: "Comfortable leather grips for bar work.",
-      badge: "New",
-      img: "public/images/grips.png",
-      actionUrl: "product.html"
-    },
-    {
-      name: "Advanced Chalk Ball Set",
-      price: 12.99,
-      desc: "Non-slip chalk ball set for bars and vaulting.",
-      badge: "Popular",
-      img: "public/images/sample-1.jpg",
-      actionUrl: "product.html"
+// Facility Locations Database
+const locationsData = {
+  'newport-news': {
+    id: 'newport-news',
+    name: 'Newport News',
+    title: 'Newport News Facility',
+    subtitle: 'World Class Gymnastics · National Training Center',
+    address: '343 Bell King Road, Newport News, VA 23606',
+    phone: '(757) 881-9920',
+    programsOverline: 'NEWPORT NEWS PROGRAMS',
+    programsHeading: 'Explore Newport News',
+    programs: {
+      classes: [
+        {
+          name: 'Newport News Class Schedule',
+          meta: 'Ages 2+ · Year-Round',
+          desc: 'Recreational classes starting at age 2 — new students welcome anytime at 343 Bell King Road.',
+          badge: 'Newport News',
+          img: 'public/images/hero.jpg',
+          actionUrl: 'lessons.html?location=newport-news',
+          actionLabel: 'Book Coaching'
+        },
+        {
+          name: 'USAG Competitive Team',
+          meta: 'Levels 3–10 · TOPs · Elite',
+          desc: '2023 National Development Program of the Year coaching for State, Regional, National, and Elite gymnasts.',
+          badge: 'National Program',
+          img: 'public/images/gym-rec.jpg',
+          actionUrl: 'lessons.html?location=newport-news',
+          actionLabel: 'Book Coaching'
+        },
+        {
+          name: 'Private Coaching — Newport News',
+          meta: '1-on-1 & Small Group',
+          desc: 'Focused strength, flexibility, tumbling, and event coaching at our Newport News facility.',
+          badge: '1-on-1',
+          img: 'public/images/gym-tumbling.jpg',
+          actionUrl: 'lessons.html?location=newport-news',
+          actionLabel: 'Book Lesson'
+        }
+      ],
+      events: [
+        {
+          name: 'Newport News Open Gym',
+          meta: 'Fridays · 7:30 – 9:30 PM',
+          desc: 'Supervised Friday night Open Gym at 343 Bell King Rd to practice skills and enjoy the gym.',
+          badge: 'Fridays',
+          img: 'public/images/hero.jpg',
+          actionUrl: 'lessons.html?location=newport-news',
+          actionLabel: 'View Schedule'
+        },
+        {
+          name: "Parents' Night Out — Newport News",
+          meta: 'Monthly · Ages 6+',
+          desc: 'Monthly evening of games, gymnastics, and supervised fun for ages 6 and up.',
+          badge: 'Ages 6+',
+          img: 'public/images/gym-rec.jpg',
+          actionUrl: 'lessons.html?location=newport-news',
+          actionLabel: 'Learn More'
+        },
+        {
+          name: 'Newport News Birthday Parties',
+          meta: '343 Bell King Rd, Newport News',
+          desc: 'Celebrate with dedicated gym time, obstacle courses, and coach supervision.',
+          badge: 'Parties',
+          img: 'public/images/gym-tumbling.jpg',
+          actionUrl: 'lessons.html?location=newport-news',
+          actionLabel: 'Inquire Now'
+        }
+      ],
+      camps: [
+        {
+          name: 'Newport News Summer Training Camp',
+          meta: 'Recreational & Skill Focus',
+          desc: 'Summer camp options at our Newport News facility for recreational gymnasts to build new skills.',
+          badge: 'Summer',
+          img: 'public/images/hero.jpg',
+          actionUrl: 'lessons.html?location=newport-news',
+          actionLabel: 'View Clinics'
+        },
+        {
+          name: 'World Class Invitational',
+          meta: 'Hosted Meet',
+          desc: 'Annual World Class Gymnastics hosted invitational bringing competitive teams together.',
+          badge: 'Hosted Meet',
+          img: 'public/images/gym-rec.jpg',
+          actionUrl: 'https://www.worldclassgym.com/newport-news-location',
+          actionLabel: 'Event Details'
+        },
+        {
+          name: 'Magical March Invitational',
+          meta: 'Hosted Meet',
+          desc: 'Signature spring invitational hosted by World Class Gymnastics in Hampton Roads.',
+          badge: 'Hosted Meet',
+          img: 'public/images/gym-tumbling.jpg',
+          actionUrl: 'https://www.worldclassgym.com/newport-news-location',
+          actionLabel: 'Event Details'
+        }
+      ]
     }
-  ],
-  apparel: [
-    {
-      name: "Custom Gymnastics Leotard",
-      price: 39.99,
-      desc: "Design your own leotard with personalized colors and custom texts.",
-      badge: "Best Seller",
-      img: "public/images/sample-2.jpg",
-      actionUrl: "product.html"
-    },
-    {
-      name: "APEX Training Hoodie",
-      price: 45.99,
-      desc: "Heavyweight athletic cotton hoodie for warmups.",
-      badge: "New",
-      img: "public/images/sample-1.jpg",
-      actionUrl: "product.html"
-    },
-    {
-      name: "Performance Dry-Fit Tee",
-      price: 29.99,
-      desc: "Breathable mesh dry-fit training tee.",
-      badge: "Deal",
-      img: "public/images/sample-2.jpg",
-      actionUrl: "product.html"
+  },
+  suffolk: {
+    id: 'suffolk',
+    name: 'Suffolk',
+    title: 'Suffolk Facility',
+    subtitle: 'World Class Gymnastics · Suffolk',
+    address: '5196 Nansemond Parkway, Suffolk, VA 23435',
+    phone: '(757) 488-5050',
+    programsOverline: 'SUFFOLK PROGRAMS',
+    programsHeading: 'Explore Suffolk',
+    programs: {
+      classes: [
+        {
+          name: 'Suffolk Class Schedule',
+          meta: 'Ages 2+ · Year-Round',
+          desc: 'Year-round recreational classes and beginner-to-team instruction at 5196 Nansemond Parkway.',
+          badge: 'Suffolk',
+          img: 'public/images/hero.jpg',
+          actionUrl: 'lessons.html?location=suffolk',
+          actionLabel: 'Book Coaching'
+        },
+        {
+          name: 'Suffolk Online Registration',
+          meta: 'Suffolk Facility',
+          desc: 'Register online and complete your Suffolk Registration/Waiver before your first session.',
+          badge: 'Registration',
+          img: 'public/images/gym-rec.jpg',
+          actionUrl: 'https://www.worldclassgym.com/suffolk-location',
+          actionLabel: 'Facility Info'
+        },
+        {
+          name: 'Private Coaching — Suffolk',
+          meta: '1-on-1 & Small Group',
+          desc: 'Personalized strength, flexibility, tumbling, and skill sessions at our Suffolk facility.',
+          badge: '1-on-1',
+          img: 'public/images/gym-tumbling.jpg',
+          actionUrl: 'lessons.html?location=suffolk',
+          actionLabel: 'Book Lesson'
+        }
+      ],
+      events: [
+        {
+          name: 'Suffolk Open Gym',
+          meta: 'Fridays · 7:30 – 9:30 PM',
+          desc: 'Friday night Open Gym at 5196 Nansemond Pkwy (next to Life Storage) for supervised skill play.',
+          badge: 'Fridays',
+          img: 'public/images/hero.jpg',
+          actionUrl: 'lessons.html?location=suffolk',
+          actionLabel: 'View Schedule'
+        },
+        {
+          name: "Parents' Night Out — Suffolk",
+          meta: 'Monthly · Ages 6+',
+          desc: 'Monthly evening of games, gymnastics, and supervised gym fun for ages 6 and up.',
+          badge: 'Ages 6+',
+          img: 'public/images/gym-rec.jpg',
+          actionUrl: 'lessons.html?location=suffolk',
+          actionLabel: 'Learn More'
+        },
+        {
+          name: 'Suffolk Birthday & Team Parties',
+          meta: '5196 Nansemond Pkwy, Suffolk',
+          desc: 'Birthday, holiday, school-out, and sports team celebration parties in our Suffolk gym.',
+          badge: 'Parties',
+          img: 'public/images/gym-tumbling.jpg',
+          actionUrl: 'lessons.html?location=suffolk',
+          actionLabel: 'Inquire Now'
+        }
+      ],
+      camps: [
+        {
+          name: 'Suffolk Summer Training Programs',
+          meta: 'Recreational & Skill Focus',
+          desc: 'Summer training program options for recreational gymnasts at our Suffolk facility.',
+          badge: 'Summer',
+          img: 'public/images/hero.jpg',
+          actionUrl: 'lessons.html?location=suffolk',
+          actionLabel: 'View Clinics'
+        },
+        {
+          name: 'World Class Invitational',
+          meta: 'Hosted Meet',
+          desc: 'Annual World Class Gymnastics hosted invitational supporting our Hampton Roads athletes.',
+          badge: 'Hosted Meet',
+          img: 'public/images/gym-rec.jpg',
+          actionUrl: 'https://www.worldclassgym.com/suffolk-location',
+          actionLabel: 'Event Details'
+        },
+        {
+          name: 'Magical March Invitational',
+          meta: 'Hosted Meet',
+          desc: 'Signature spring invitational hosted by World Class Gymnastics.',
+          badge: 'Hosted Meet',
+          img: 'public/images/gym-tumbling.jpg',
+          actionUrl: 'https://www.worldclassgym.com/suffolk-location',
+          actionLabel: 'Event Details'
+        }
+      ]
     }
-  ],
-  packages: [
-    {
-      name: "Starter Gym Package",
-      price: 99.99,
-      desc: "Beam trainer, grips, and gym chalk essentials bundle.",
-      badge: "Save 15%",
-      img: "public/images/sample-1.jpg",
-      actionUrl: "product.html"
-    },
-    {
-      name: "Premium Training Setup",
-      price: 249.99,
-      desc: "Extended foam beam, advanced grips, slider blocks, and dry chalk bundle.",
-      badge: "Most Popular",
-      img: "public/images/balance_beam.png",
-      actionUrl: "product.html"
-    },
-    {
-      name: "Elite Coaching Bundle",
-      price: 399.99,
-      desc: "Complete safety gear kit plus credit for 4 USAG-certified private lessons.",
-      badge: "Premium",
-      img: "public/images/sample-2.jpg",
-      actionUrl: "product.html"
-    }
-  ]
+  }
 };
 
-// Renders the collection items dynamically
-function renderCollection(category) {
+function getSelectedLocation() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const paramLoc = params.get('location');
+    if (paramLoc && locationsData[paramLoc]) {
+      localStorage.setItem('wcgSelectedLocation', paramLoc);
+      return paramLoc;
+    }
+    const saved = localStorage.getItem('wcgSelectedLocation');
+    if (saved && locationsData[saved]) return saved;
+  } catch (e) {
+    // ignore
+  }
+  return 'newport-news';
+}
+
+function setSelectedLocation(locationId) {
+  const loc = locationsData[locationId] ? locationId : 'newport-news';
+  localStorage.setItem('wcgSelectedLocation', loc);
+  const data = locationsData[loc];
+
+  // Update selector cards & quick pills
+  document.querySelectorAll('[data-location-select]').forEach(btn => {
+    const isActive = btn.dataset.locationSelect === loc;
+    btn.classList.toggle('active', isActive);
+    btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+    const badge = btn.querySelector('.location-choice-badge');
+    if (badge) badge.textContent = isActive ? 'Selected' : 'Select Gym';
+  });
+
+  // Toggle dedicated location panels
+  const nnPanel = document.getElementById('location-panel-newport-news');
+  const sufPanel = document.getElementById('location-panel-suffolk');
+  if (nnPanel) nnPanel.hidden = loc !== 'newport-news';
+  if (sufPanel) sufPanel.hidden = loc !== 'suffolk';
+
+  // Update hero CTA booking link
+  const heroBookBtn = document.getElementById('hero-book-btn');
+  if (heroBookBtn) {
+    heroBookBtn.setAttribute('onclick', `window.location.href='lessons.html?location=${loc}'`);
+  }
+
+  // Update programs heading and cards for active location
+  const progOverline = document.getElementById('programs-location-overline');
+  const progHeading = document.getElementById('programs-location-heading');
+  if (progOverline) progOverline.textContent = data.programsOverline;
+  if (progHeading) progHeading.textContent = data.programsHeading;
+
+  const activeTabBtn = document.querySelector('.collection-tab-btn.active');
+  const activeCat = activeTabBtn ? activeTabBtn.dataset.category : 'classes';
+  renderCollection(activeCat, loc);
+  applyLocationHomeOverrides(loc);
+}
+
+const defaultHomeCopy = {
+  promo: '★ 2023 National Program of the Year',
+  overline: 'World Class Gymnastics &middot; Newport News &amp; Suffolk, VA',
+  title: 'Train Like<br>A Champion',
+  desc: 'Two Hampton Roads training facilities — Newport News National Training Center &amp; Suffolk — coaching athletes from age 2 through Olympic level.'
+};
+
+function applyLocationHomeOverrides(loc) {
+  if (!window.WCGFacility) return;
+  const promoEl = document.getElementById('home-promo-banner');
+  const promoTextEl = document.getElementById('home-promo-text') || promoEl;
+  const overlineEl = document.getElementById('home-hero-overline');
+  const titleEl = document.getElementById('home-hero-title');
+  const descEl = document.getElementById('home-hero-desc');
+  if (!promoEl && !overlineEl && !titleEl && !descEl) return;
+
+  const settings = window.WCGFacility.getSettings(loc);
+  if (promoEl && promoTextEl) {
+    const savedPromo = (settings.promo || '').trim();
+    const savedPromoCode = (settings.promoCode || '').trim();
+    const savedPromoPercent = Number(settings.promoPercent || 0);
+    if (settings.hidePromoBanner || (!savedPromo && !(savedPromoCode && savedPromoPercent > 0))) {
+      promoEl.style.display = 'none';
+    } else {
+      promoEl.style.display = '';
+      const promoText = savedPromo
+        ? savedPromo.replace(/\b\d+%\b/g, `${savedPromoPercent}%`)
+        : `Save ${savedPromoPercent}% on ${window.WCGFacility.getMeta(loc).shortName} lessons with code`;
+      promoTextEl.textContent = promoText;
+      if (savedPromoCode) {
+        const codeBadge = document.createElement('span');
+        codeBadge.className = 'promo-code-badge';
+        codeBadge.textContent = savedPromoCode;
+        promoTextEl.append(document.createTextNode(savedPromo ? '  Use code ' : ' '), codeBadge);
+      }
+    }
+  }
+  if (overlineEl) overlineEl.innerHTML = (settings.overline || '').trim() || defaultHomeCopy.overline;
+  if (titleEl) titleEl.innerHTML = (settings.title || '').trim() || defaultHomeCopy.title;
+  if (descEl) descEl.innerHTML = (settings.desc || '').trim() || defaultHomeCopy.desc;
+}
+
+// Renders the program items dynamically for the active location
+function renderCollection(category, locationId) {
   const grid = document.getElementById('collection-items-grid');
   if (!grid) return;
 
-  const items = collectionData[category] || [];
+  const loc = locationId || getSelectedLocation();
+  const locPrograms = (locationsData[loc] && locationsData[loc].programs) || locationsData['newport-news'].programs;
+  const items = locPrograms[category] || [];
   grid.innerHTML = '';
 
   items.forEach(item => {
@@ -105,8 +326,8 @@ function renderCollection(category) {
       <div class="collection-card-info">
         <h3>${item.name}</h3>
         <p>${item.desc}</p>
-        <p class="collection-card-price">$${item.price.toFixed(2)}</p>
-        <button class="btn collection-card-btn" type="button" onclick="window.location.href='${item.actionUrl}'">View Details</button>
+        <p class="collection-card-price">${item.meta}</p>
+        <button class="btn collection-card-btn" type="button" onclick="window.location.href='${item.actionUrl}'">${item.actionLabel || 'Learn More'}</button>
       </div>
     `;
     grid.appendChild(card);
@@ -114,48 +335,7 @@ function renderCollection(category) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  const currentTheme = localStorage.getItem('theme') || 'dark';
-
-  // Home page customizable messages
-  const promoEl = document.getElementById('home-promo-banner');
-  const overlineEl = document.getElementById('home-hero-overline');
-  const titleEl = document.getElementById('home-hero-title');
-  const descEl = document.getElementById('home-hero-desc');
-
-  if (promoEl) {
-    if (localStorage.getItem('hideHomePromoBanner') === 'true') {
-      promoEl.style.display = 'none';
-    }
-    const savedPromo = localStorage.getItem('homePromoMsg');
-    const savedPromoCode = localStorage.getItem('homePromoCode');
-    const savedPromoPercent = localStorage.getItem('homePromoPercent');
-    const hasPromoMessage = savedPromo !== null && savedPromo.trim() !== '';
-    const hasPromoOffer = savedPromoCode && Number(savedPromoPercent) > 0;
-    if (hasPromoMessage || hasPromoOffer) {
-      const promoText = hasPromoMessage
-        ? savedPromo.replace(/\b\d+%\b/g, `${savedPromoPercent}%`)
-        : `Save ${savedPromoPercent}% when you use promo code`;
-      promoEl.textContent = promoText;
-      if (savedPromoCode) {
-        const codeBadge = document.createElement('span');
-        codeBadge.className = 'promo-code-badge';
-        codeBadge.textContent = savedPromoCode;
-        promoEl.append(document.createTextNode(hasPromoMessage ? '  Use code ' : ' '), codeBadge);
-      }
-    }
-  }
-  if (overlineEl) {
-    const savedOverline = localStorage.getItem('homeOverlineMsg');
-    if (savedOverline !== null && savedOverline.trim() !== '') overlineEl.innerHTML = savedOverline;
-  }
-  if (titleEl) {
-    const savedTitle = localStorage.getItem('homeTitleMsg');
-    if (savedTitle !== null && savedTitle.trim() !== '') titleEl.innerHTML = savedTitle;
-  }
-  if (descEl) {
-    const savedDesc = localStorage.getItem('homeDescMsg');
-    if (savedDesc !== null && savedDesc.trim() !== '') descEl.innerHTML = savedDesc;
-  }
+  applyLocationHomeOverrides(getSelectedLocation());
   
   const tickerEl = document.getElementById('home-ticker-wrapper');
   if (tickerEl) {
@@ -169,49 +349,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
   
-  // Theme toggle button logic
-  const themeToggleBtn = document.getElementById('theme-toggle');
-  if (themeToggleBtn) {
-    updateThemeToggleIcon(themeToggleBtn, currentTheme);
-    
-    themeToggleBtn.addEventListener('click', () => {
-      const activeTheme = document.documentElement.getAttribute('data-theme');
-      const newTheme = activeTheme === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', newTheme);
-      localStorage.setItem('theme', newTheme);
-      updateThemeToggleIcon(themeToggleBtn, newTheme);
-    });
-  }
-
-  function updateThemeToggleIcon(btn, theme) {
-    if (theme === 'dark') {
-      btn.innerHTML = `
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle;">
-          <circle cx="12" cy="12" r="5"></circle>
-          <line x1="12" y1="1" x2="12" y2="3"></line>
-          <line x1="12" y1="21" x2="12" y2="23"></line>
-          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-          <line x1="1" y1="12" x2="3" y2="12"></line>
-          <line x1="21" y1="12" x2="23" y2="12"></line>
-          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-        </svg>
-        <span class="theme-text">Light</span>
-      `;
-    } else {
-      btn.innerHTML = `
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle;">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-        </svg>
-        <span class="theme-text">Dark</span>
-      `;
-    }
-  }
-
-  // Update navbar cart badge count across all pages
-  updateGlobalCartBadge();
-
   // Navigation active links highlighting
   const path = window.location.pathname;
   const page = path.split("/").pop();
@@ -224,20 +361,27 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Wire up home/landing buttons if they exist
-  const shopBtn = document.getElementById('shop-button');
-  if (shopBtn) {
-    shopBtn.addEventListener('click', () => { window.location.href = 'product.html'; });
-  }
   const lessonsBtn = document.getElementById('shop-button1');
   if (lessonsBtn) {
     lessonsBtn.addEventListener('click', () => { window.location.href = 'lessons.html'; });
   }
 
-  // Category Tabs Switcher
+  // Initialize active location selector and dedicated areas
+  const initialLocation = getSelectedLocation();
+  if (document.querySelector('[data-location-select]')) {
+    setSelectedLocation(initialLocation);
+    document.querySelectorAll('[data-location-select]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        setSelectedLocation(btn.dataset.locationSelect);
+      });
+    });
+  }
+
+  // Program Tabs Switcher
   const tabs = document.querySelectorAll('.collection-tab-btn');
   if (tabs.length > 0) {
     // Initial render
-    renderCollection('gear');
+    renderCollection('classes', initialLocation);
 
     tabs.forEach(tab => {
       tab.addEventListener('click', () => {
@@ -247,151 +391,56 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Render category items
         const cat = tab.dataset.category;
-        renderCollection(cat);
-      });
-    });
-  }
-
-  // Contact Modal and Form Handler
-  const contactModal = document.getElementById('contact-modal');
-  const openContactModalBtn = document.getElementById('open-contact-modal-btn');
-  const closeContactModalBtn = document.getElementById('close-contact-modal-btn');
-  const contactForm = document.getElementById('contact-form');
-
-  // Accessible modal helper: open/close, focus trap, aria management
-  function openModal(modal, opener) {
-    if (!modal) return;
-    modal.style.display = 'block';
-    modal.setAttribute('aria-hidden', 'false');
-    modal.removeAttribute('tabindex');
-    document.body.style.overflow = 'hidden';
-
-    const focusable = Array.from(modal.querySelectorAll('a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'));
-    const first = focusable[0];
-    const last = focusable[focusable.length - 1];
-
-    // remember opener to restore focus on close
-    modal._opener = opener || document.activeElement;
-
-    // keydown handler for trap and Escape
-    modal._keydown = function (e) {
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        closeModal(modal);
-        return;
-      }
-      if (e.key === 'Tab') {
-        if (focusable.length === 0) {
-          e.preventDefault();
-          return;
-        }
-        if (e.shiftKey) {
-          if (document.activeElement === first) {
-            e.preventDefault();
-            last.focus();
-          }
-        } else {
-          if (document.activeElement === last) {
-            e.preventDefault();
-            first.focus();
-          }
-        }
-      }
-    };
-
-    document.addEventListener('keydown', modal._keydown);
-
-    // click outside to close
-    modal._click = function (e) {
-      if (e.target === modal) closeModal(modal);
-    };
-    modal.addEventListener('click', modal._click);
-
-    // focus first element
-    if (first) first.focus();
-    else modal.focus();
-  }
-
-  function closeModal(modal) {
-    if (!modal) return;
-    modal.style.display = 'none';
-    modal.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-    if (modal._keydown) document.removeEventListener('keydown', modal._keydown);
-    if (modal._click) modal.removeEventListener('click', modal._click);
-    try {
-      if (modal._opener && typeof modal._opener.focus === 'function') modal._opener.focus();
-    } catch (e) {
-      // noop
-    }
-  }
-
-  if (openContactModalBtn && contactModal) {
-    openContactModalBtn.addEventListener('click', (e) => {
-      openModal(contactModal, openContactModalBtn);
-    });
-  }
-
-  if (closeContactModalBtn && contactModal) {
-    closeContactModalBtn.addEventListener('click', () => {
-      closeModal(contactModal);
-    });
-  }
-
-  if (contactForm) {
-    const contactSubmitBtn = document.getElementById('contact-submit-btn');
-    const successBanner = document.getElementById('contact-success-banner');
-
-    contactForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      
-      const name = document.getElementById('contact-name').value.trim();
-      const email = document.getElementById('contact-email').value.trim();
-      const message = document.getElementById('contact-message').value.trim();
-
-      const originalBtnText = contactSubmitBtn.textContent;
-      contactSubmitBtn.disabled = true;
-      contactSubmitBtn.textContent = 'Sending message...';
-
-      const formData = {
-        formType: 'General Customer Message',
-        name: name,
-        email: email,
-        message: message
-      };
-
-      fetch('https://formspree.io/f/mgojroae', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        body: JSON.stringify(formData)
-      })
-      .then(response => {
-        if (response.ok) {
-          successBanner.style.display = 'block';
-          contactForm.reset();
-          setTimeout(() => {
-            successBanner.style.display = 'none';
-            try { closeModal(contactModal); } catch (e) { contactModal.style.display = 'none'; }
-          }, 3000);
-        } else {
-          throw new Error('Formspree response not OK');
-        }
-      })
-      .catch(error => {
-        console.error('Failed to submit contact message:', error);
-        alert('There was a problem sending your message. Please try again.');
-      })
-      .finally(() => {
-        contactSubmitBtn.disabled = false;
-        contactSubmitBtn.textContent = originalBtnText;
+        renderCollection(cat, getSelectedLocation());
       });
     });
   }
 
   updateAthletesCoachedStat();
+
+  // DDGA Core Values 5-panel interactive image accordion
+  const accordionPanels = Array.from(document.querySelectorAll('.ddga-accordion-panel'));
+  if (accordionPanels.length > 0) {
+    const activatePanel = (target) => {
+      accordionPanels.forEach(p => {
+        const active = p === target;
+        p.classList.toggle('is-active', active);
+        p.setAttribute('aria-expanded', active ? 'true' : 'false');
+      });
+    };
+    accordionPanels.forEach(panel => {
+      panel.addEventListener('mouseenter', () => activatePanel(panel));
+      panel.addEventListener('click', () => activatePanel(panel));
+      panel.addEventListener('focus', () => activatePanel(panel));
+      panel.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          activatePanel(panel);
+        }
+      });
+    });
+  }
+
+  // DDGA Testimonial Playlist switcher
+  const playlistTabs = Array.from(document.querySelectorAll('.ddga-playlist-tab'));
+  const playlistQuoteEl = document.getElementById('ddga-playlist-quote');
+  const playlistAuthorEl = document.getElementById('ddga-playlist-author');
+  const playlistProgramEl = document.getElementById('ddga-playlist-program');
+  if (playlistTabs.length > 0 && playlistQuoteEl && playlistAuthorEl) {
+    playlistTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        playlistTabs.forEach(t => {
+          t.classList.remove('is-active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        tab.classList.add('is-active');
+        tab.setAttribute('aria-selected', 'true');
+        playlistQuoteEl.textContent = tab.dataset.quote || '';
+        playlistAuthorEl.textContent = tab.dataset.author || '';
+        if (playlistProgramEl) playlistProgramEl.textContent = tab.dataset.program || '';
+      });
+    });
+  }
 
   const heroPhoto = document.querySelector('.hero-photo');
   if (heroPhoto) {
@@ -500,10 +549,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 1250);
   });
 
-  // Mobile nav toggle handler
+  // Mobile nav toggle handler (only bind if templates.js has not already bound it)
   const mobileToggle = document.getElementById('mobile-nav-toggle');
   const navLinksEl = document.querySelector('.nav-links');
-  if (mobileToggle && navLinksEl) {
+  if (mobileToggle && navLinksEl && !mobileToggle.dataset.navBound) {
+    mobileToggle.dataset.navBound = 'true';
     // let CSS control visibility; ensure aria
     mobileToggle.setAttribute('aria-expanded', 'false');
     mobileToggle.addEventListener('click', (e) => {
@@ -526,65 +576,25 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
-function getCartItems() {
-  try {
-    return JSON.parse(localStorage.getItem('gymCart') || '[]');
-  } catch (e) {
-    return [];
-  }
-}
-
-function updateGlobalCartBadge() {
-  const badge = document.getElementById('nav-cart-badge') || document.querySelector('.cart-badge');
-  if (badge) {
-    const cart = getCartItems();
-    const count = cart.reduce((sum, item) => sum + (Number(item.quantity) || 0), 0);
-    localStorage.setItem('cartCount', String(count));
-    badge.textContent = String(count);
-    if (count > 0) {
-      badge.style.display = 'inline-block';
-    } else {
-      badge.style.display = 'none';
-    }
-  }
-}
-
-window.addEventListener('storage', () => {
-  updateGlobalCartBadge();
-});
-window.addEventListener('focus', () => {
-  updateGlobalCartBadge();
-});
-
 function updateAthletesCoachedStat() {
   const statEl = document.getElementById('stat-athletes-coached');
   if (!statEl) return;
 
   const baseCount = 25000;
   try {
-    const slots = JSON.parse(localStorage.getItem('bookedLessonSlots') || '[]');
+    const slots = window.WCGFacility
+      ? [...window.WCGFacility.getBookedSlots('newport-news'), ...window.WCGFacility.getBookedSlots('suffolk')]
+      : [];
     const uniqueBookers = new Set();
     slots.forEach(slot => {
       if (slot.bookerName) {
         const name = slot.bookerName.trim().toLowerCase();
-        if (name) {
-          uniqueBookers.add(name);
-        }
+        if (name) uniqueBookers.add(name);
       }
     });
-    const totalCount = baseCount + uniqueBookers.size;
-    statEl.textContent = totalCount.toLocaleString();
+    statEl.textContent = (baseCount + uniqueBookers.size).toLocaleString();
   } catch (e) {
     statEl.textContent = baseCount.toLocaleString();
-  }
-}
-
-// Owner orders management (admin-orders.html)
-function getOrders() {
-  try {
-    return JSON.parse(localStorage.getItem('gymOrders') || '[]');
-  } catch (e) {
-    return [];
   }
 }
 
@@ -592,112 +602,43 @@ function escapeHtml(str) {
   return String(str || '').replace(/[&<>\"]/g, function (m) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]); });
 }
 
-function setOrders(orders) {
-  localStorage.setItem('gymOrders', JSON.stringify(orders));
-}
-
-function displayOwnerOrders() {
-  const orders = getOrders();
-  const container = document.getElementById('owner-orders-container');
-  const accessForm = document.getElementById('owner-access-form');
-  const listEl = document.getElementById('orders-list');
-  if (!container || !listEl) return;
-  accessForm.style.display = 'none';
-  listEl.innerHTML = '';
-  if (!orders || orders.length === 0) {
-    listEl.innerHTML = '<p class="no-bookings">No orders found.</p>';
-    container.style.display = 'block';
-    return;
-  }
-
-  orders.slice().reverse().forEach((order, idx) => {
-    const item = document.createElement('div');
-    item.className = 'owner-order-item';
-    const when = order.createdAt ? new Date(order.createdAt).toLocaleString() : 'Unknown date';
-    const itemsHtml = (order.items || []).map(it => `<li>${(it.name||'Item')} x ${it.quantity || 1} — $${(Number(it.price)||0).toFixed(2)}</li>`).join('');
-    item.innerHTML = `
-      <div class="owner-order-info">
-        <strong>Order #${(order.id || (orders.length - idx))}</strong>
-        <p>${when} &middot; ${escapeHtml(order.customerName || order.name || 'Guest')}</p>
-        <p>Email: ${escapeHtml(order.customerEmail || order.email || 'N/A')}</p>
-        <ul>${itemsHtml}</ul>
-        <p><strong>Total:</strong> $${(Number(order.total)||0).toFixed(2)}</p>
-      </div>
-    `;
-    listEl.appendChild(item);
-  });
-
-  container.style.display = 'block';
-}
-
-// wire owner orders UI on DOM ready
-document.addEventListener('DOMContentLoaded', () => {
-  const ownerCode = 'LiaMycIaa123';
-  const ownerCodeInput = document.getElementById('owner-code');
-  const loadBtn = document.getElementById('load-owner-orders-btn');
-  const resetBtn = document.getElementById('reset-orders-btn');
-
-  // auto-authorize from URL param
-  try {
-    const params = new URLSearchParams(window.location.search);
-    const codeParam = params.get('code');
-    if (codeParam === ownerCode) {
-      sessionStorage.setItem('ownerAuthorized', 'true');
-    }
-  } catch (e) {
-    // ignore
-  }
-
-  if (sessionStorage.getItem('ownerAuthorized') === 'true') {
-    // only display if this page has orders container
-    if (document.getElementById('owner-orders-container')) displayOwnerOrders();
-  }
-
-  if (loadBtn && ownerCodeInput) {
-    loadBtn.addEventListener('click', () => {
-      const entered = ownerCodeInput.value.trim();
-      if (entered !== ownerCode) return alert('Invalid owner code.');
-      sessionStorage.setItem('ownerAuthorized', 'true');
-      displayOwnerOrders();
-    });
-  }
-
-  if (resetBtn) {
-    resetBtn.addEventListener('click', () => {
-      if (!confirm('Delete all orders from this browser? This cannot be undone.')) return;
-      setOrders([]);
-      displayOwnerOrders();
-    });
-  }
-});
-
-// Owner settings & analytics (admin-settings.html, admin-analytics.html)
-function displayOwnerSettings() {
+// Location-isolated owner settings & analytics (admin-settings.html, admin-analytics.html)
+function displayOwnerSettings(locKey) {
   const container = document.getElementById('owner-settings-container');
-  if (!container) return;
+  const accessForm = document.getElementById('owner-access-form');
+  if (!container || !window.WCGFacility) return;
+
+  const loc = window.WCGFacility.normalizeLocation(locKey);
+  const meta = window.WCGFacility.getMeta(loc);
+  if (accessForm) accessForm.style.display = 'none';
+  window.renderOwnerHeader(loc);
   container.innerHTML = '';
+
+  const header = document.createElement('div');
+  header.style.marginBottom = '1.25rem';
+  header.innerHTML = `<h1 style="margin:0 0 0.25rem;">${escapeHtml(meta.shortName)} Custom Messages &amp; Promo</h1><p style="margin:0;color:var(--text-muted);">${escapeHtml(meta.fullName)}</p>`;
+  container.appendChild(header);
 
   const form = document.createElement('form');
   form.className = 'owner-settings-form';
   form.innerHTML = `
-    <label>Homepage Overline (small):<br><input id="owner-home-overline" type="text" placeholder="e.g. New Season"/></label>
-    <label>Homepage Title:<br><input id="owner-home-title" type="text" placeholder="Welcome to APEX"/></label>
+    <label>Homepage Overline (small):<br><input id="owner-home-overline" type="text" placeholder="e.g. ${escapeHtml(meta.shortName)} Facility"/></label>
+    <label>Homepage Title:<br><input id="owner-home-title" type="text" placeholder="Welcome to ${escapeHtml(meta.shortName)}"/></label>
     <label>Homepage Description:<br><textarea id="owner-home-desc" rows="3" placeholder="Short description"></textarea></label>
     <fieldset class="owner-promo-settings">
-      <legend>Discount Code</legend>
-      <p class="owner-settings-help">Create the discount shown on the homepage and accepted during checkout.</p>
-      <label for="owner-home-promo">Offer Message</label>
-      <input id="owner-home-promo" type="text" placeholder="Free shipping for orders $50+"/>
+      <legend>${escapeHtml(meta.shortName)} Lesson Discount Code</legend>
+      <p class="owner-settings-help">Create an optional discount code for ${escapeHtml(meta.shortName)} homepage &amp; lesson bookings.</p>
+      <label for="owner-home-promo">Banner Message</label>
+      <input id="owner-home-promo" type="text" placeholder="Now enrolling at ${escapeHtml(meta.shortName)}"/>
       <div class="owner-promo-fields">
-        <label for="owner-home-promo-code">Code<input id="owner-home-promo-code" type="text" placeholder="APEX10"/></label>
+        <label for="owner-home-promo-code">Code<input id="owner-home-promo-code" type="text" placeholder="${loc === 'suffolk' ? 'SUF10' : 'NN10'}"/></label>
         <label for="owner-home-promo-percent">Discount Percent<input id="owner-home-promo-percent" type="number" min="0" max="100" placeholder="10"/></label>
       </div>
     </fieldset>
-    <div class="owner-settings-actions"><button id="owner-save-settings" type="button" class="btn">Save Settings</button><button id="owner-reset-settings" type="button" class="btn btn-ghost">Reset</button><button id="owner-hide-banner" type="button" class="btn btn-ghost">Hide Homepage Banner</button></div>
+    <div class="owner-settings-actions"><button id="owner-save-settings" type="button" class="btn">Save ${escapeHtml(meta.shortName)} Settings</button><button id="owner-reset-settings" type="button" class="btn btn-ghost">Reset</button><button id="owner-hide-banner" type="button" class="btn btn-ghost">Hide Homepage Banner</button></div>
   `;
   container.appendChild(form);
 
-  // populate current values
   const overline = document.getElementById('owner-home-overline');
   const title = document.getElementById('owner-home-title');
   const desc = document.getElementById('owner-home-desc');
@@ -706,120 +647,137 @@ function displayOwnerSettings() {
   const promoPercent = document.getElementById('owner-home-promo-percent');
   const hideBannerButton = document.getElementById('owner-hide-banner');
 
-  overline.value = localStorage.getItem('homeOverlineMsg') || '';
-  title.value = localStorage.getItem('homeTitleMsg') || '';
-  desc.value = localStorage.getItem('homeDescMsg') || '';
-  promo.value = localStorage.getItem('homePromoMsg') || '';
-  promoCode.value = localStorage.getItem('homePromoCode') || '';
-  promoPercent.value = localStorage.getItem('homePromoPercent') || '';
-  hideBannerButton.textContent = localStorage.getItem('hideHomePromoBanner') === 'true' ? 'Show Homepage Banner' : 'Hide Homepage Banner';
+  const current = window.WCGFacility.getSettings(loc);
+  overline.value = current.overline || '';
+  title.value = current.title || '';
+  desc.value = current.desc || '';
+  promo.value = current.promo || '';
+  promoCode.value = current.promoCode || '';
+  promoPercent.value = current.promoPercent || '';
+  hideBannerButton.textContent = current.hidePromoBanner ? 'Show Homepage Banner' : 'Hide Homepage Banner';
 
   hideBannerButton.addEventListener('click', () => {
-    const shouldHide = localStorage.getItem('hideHomePromoBanner') !== 'true';
-    localStorage.setItem('hideHomePromoBanner', String(shouldHide));
+    const latest = window.WCGFacility.getSettings(loc);
+    const shouldHide = !latest.hidePromoBanner;
+    window.WCGFacility.setSettings(loc, { ...latest, hidePromoBanner: shouldHide });
     hideBannerButton.textContent = shouldHide ? 'Show Homepage Banner' : 'Hide Homepage Banner';
-    alert(shouldHide ? 'Homepage banner hidden.' : 'Homepage banner enabled.');
+    alert(shouldHide ? `${meta.shortName} homepage banner hidden.` : `${meta.shortName} homepage banner enabled.`);
   });
 
   document.getElementById('owner-save-settings').addEventListener('click', () => {
+    const latest = window.WCGFacility.getSettings(loc);
     const promoPercentValue = Math.min(100, Math.max(0, parseInt(promoPercent.value, 10) || 0));
     const promoCodeValue = promoCode.value.trim().toUpperCase();
-    const textSettings = [
-      ['homeOverlineMsg', overline.value],
-      ['homeTitleMsg', title.value],
-      ['homeDescMsg', desc.value],
-      ['homePromoMsg', promo.value]
-    ];
-    textSettings.forEach(([key, value]) => {
-      const trimmedValue = value.trim();
-      if (trimmedValue) localStorage.setItem(key, trimmedValue);
-      else localStorage.removeItem(key);
+    window.WCGFacility.setSettings(loc, {
+      ...latest,
+      overline: overline.value.trim(),
+      title: title.value.trim(),
+      desc: desc.value.trim(),
+      promo: promo.value.trim(),
+      promoCode: promoCodeValue,
+      promoPercent: promoPercentValue
     });
-    localStorage.setItem('homePromoCode', promoCodeValue);
-    localStorage.setItem('homePromoPercent', String(promoPercentValue));
     promoCode.value = promoCodeValue;
     promoPercent.value = promoPercentValue ? String(promoPercentValue) : '';
-    alert('Settings saved locally. Refresh the home page to see changes.');
+    alert(`${meta.shortName} settings saved locally.`);
   });
 
   document.getElementById('owner-reset-settings').addEventListener('click', () => {
-    if (!confirm('Reset all site messages to defaults?')) return;
-    localStorage.removeItem('homeOverlineMsg');
-    localStorage.removeItem('homeTitleMsg');
-    localStorage.removeItem('homeDescMsg');
-    localStorage.removeItem('homePromoMsg');
-    localStorage.removeItem('homePromoCode');
-    localStorage.removeItem('homePromoPercent');
-    localStorage.removeItem('hideHomePromoBanner');
+    if (!confirm(`Reset all ${meta.shortName} messages and promo settings to defaults?`)) return;
+    window.WCGFacility.clearSettings(loc);
     overline.value = title.value = desc.value = promo.value = promoCode.value = promoPercent.value = '';
     hideBannerButton.textContent = 'Hide Homepage Banner';
-    alert('Settings reset. Refresh the home page to see default content.');
+    alert(`${meta.shortName} settings reset.`);
   });
 }
 
-function displayOwnerAnalytics() {
+function displayOwnerAnalytics(locKey) {
   const container = document.getElementById('owner-stats-container');
-  if (!container) return;
+  const accessForm = document.getElementById('owner-access-form');
+  if (!container || !window.WCGFacility) return;
+
+  const loc = window.WCGFacility.normalizeLocation(locKey);
+  const meta = window.WCGFacility.getMeta(loc);
+  if (accessForm) accessForm.style.display = 'none';
+  window.renderOwnerHeader(loc);
   container.innerHTML = '';
 
-  const orders = getOrders();
-  const bookings = (function(){ try { return JSON.parse(localStorage.getItem('bookedLessonSlots')||'[]'); } catch(e){ return []; } })();
-
-  // try subscribers count from local file if available
-  let subscribersCount = 0;
-  try {
-    const subs = JSON.parse(localStorage.getItem('localSubscribers') || 'null');
-    if (Array.isArray(subs)) subscribersCount = subs.length;
-  } catch (e) {}
-
-  const totalRevenue = orders.reduce((sum,o) => sum + (Number(o.total) || 0), 0);
+  const bookings = window.WCGFacility.getBookedSlots(loc);
+  const lessons = window.WCGFacility.getCustomLessons(loc);
+  const lessonRevenue = bookings.reduce((sum, b) => sum + ((Number(b.price) || 0) * (Number(b.numPeople) || 1)), 0);
   const uniqueBookers = new Set((bookings || []).map(b => (b.bookerName || '').trim().toLowerCase()).filter(Boolean));
 
   container.innerHTML = `
+    <div style="margin-bottom: 1.5rem;">
+      <h1 style="margin:0 0 0.25rem;">${escapeHtml(meta.shortName)} Analytics</h1>
+      <p style="margin:0;color:var(--text-muted);">${escapeHtml(meta.fullName)} &middot; ${escapeHtml(meta.address)}</p>
+    </div>
     <div class="stats-grid">
-      <div class="stat"><h3>Orders</h3><p>${orders.length}</p></div>
-      <div class="stat"><h3>Revenue</h3><p>$${totalRevenue.toFixed(2)}</p></div>
-      <div class="stat"><h3>Bookings</h3><p>${(bookings||[]).length}</p></div>
+      <div class="stat"><h3>${escapeHtml(meta.shortName)} Bookings</h3><p>${bookings.length}</p></div>
+      <div class="stat"><h3>Published Lessons</h3><p>${lessons.length}</p></div>
+      <div class="stat"><h3>Lesson Revenue</h3><p>$${lessonRevenue.toFixed(2)}</p></div>
       <div class="stat"><h3>Unique Bookers</h3><p>${uniqueBookers.size}</p></div>
-      <div class="stat"><h3>Subscribers (local)</h3><p>${subscribersCount}</p></div>
     </div>
   `;
 }
 
-// Wire settings and analytics owner buttons
+// Wire settings and analytics owner buttons with strict per-location isolation
 document.addEventListener('DOMContentLoaded', () => {
-  const ownerCode = 'LiaMycIaa123';
   const settingsBtn = document.getElementById('load-owner-settings-btn');
   const settingsContainer = document.getElementById('owner-settings-container');
   const statsBtn = document.getElementById('load-owner-stats-btn');
   const statsContainer = document.getElementById('owner-stats-container');
+  if (!settingsContainer && !statsContainer) return;
+  if (!window.WCGFacility) return;
 
-  if (sessionStorage.getItem('ownerAuthorized') === 'true') {
+  let activeOwnerLocation = window.WCGFacility.resolveOwnerLocation() || 'newport-news';
+  const locationSelect = document.getElementById('owner-location-select');
+  const locationPicker = document.getElementById('owner-location-picker');
+  const urlLoc = window.WCGFacility.getUrlLocationParam();
+
+  if (urlLoc && locationPicker) {
+    locationPicker.style.display = 'none';
+    const meta = window.WCGFacility.getMeta(urlLoc);
+    const sTitle = document.getElementById('owner-settings-login-title');
+    const aTitle = document.getElementById('owner-analytics-login-title');
+    if (sTitle) sTitle.textContent = `${meta.shortName} Custom Messages`;
+    if (aTitle) aTitle.textContent = `${meta.shortName} Analytics`;
+  } else if (locationSelect) {
+    locationSelect.value = activeOwnerLocation;
+    locationSelect.addEventListener('change', () => {
+      activeOwnerLocation = locationSelect.value;
+      window.renderOwnerHeader(activeOwnerLocation);
+    });
+  }
+
+  if (window.WCGFacility.isOwnerAuthorized(activeOwnerLocation)) {
     if (settingsContainer) {
       settingsContainer.style.display = 'block';
-      displayOwnerSettings();
+      displayOwnerSettings(activeOwnerLocation);
     }
     if (statsContainer) {
       statsContainer.style.display = 'block';
-      displayOwnerAnalytics();
+      displayOwnerAnalytics(activeOwnerLocation);
     }
   }
 
   if (settingsBtn) {
     settingsBtn.addEventListener('click', () => {
       const entered = document.getElementById('owner-code').value.trim();
-      if (entered !== ownerCode) return alert('Invalid owner code.');
-      sessionStorage.setItem('ownerAuthorized', 'true');
-      if (settingsContainer) { settingsContainer.style.display = 'block'; displayOwnerSettings(); }
+      if (!window.WCGFacility.authorizeOwner(activeOwnerLocation, entered)) {
+        return alert(`Invalid owner code for ${window.WCGFacility.getMeta(activeOwnerLocation).shortName}.`);
+      }
+      if (settingsContainer) { settingsContainer.style.display = 'block'; displayOwnerSettings(activeOwnerLocation); }
     });
   }
 
   if (statsBtn) {
     statsBtn.addEventListener('click', () => {
       const entered = document.getElementById('owner-code').value.trim();
-      if (entered !== ownerCode) return alert('Invalid owner code.');
-      sessionStorage.setItem('ownerAuthorized', 'true');
-      if (statsContainer) { statsContainer.style.display = 'block'; displayOwnerAnalytics(); }
+      if (!window.WCGFacility.authorizeOwner(activeOwnerLocation, entered)) {
+        return alert(`Invalid owner code for ${window.WCGFacility.getMeta(activeOwnerLocation).shortName}.`);
+      }
+      if (statsContainer) { statsContainer.style.display = 'block'; displayOwnerAnalytics(activeOwnerLocation); }
     });
   }
 });

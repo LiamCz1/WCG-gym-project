@@ -3,15 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>APEX GYM | Owner Analytics</title>
+  <title>World Class Gymnastics | Owner Analytics</title>
   <meta name="robots" content="noindex, nofollow">
   <link rel="stylesheet" href="style.css">
-  <script>
-    (function() {
-      const savedTheme = localStorage.getItem('theme') || 'dark';
-      document.documentElement.setAttribute('data-theme', savedTheme);
-    })();
-  </script>
 </head>
 <body>
   <div id="header-root"></div>
@@ -19,6 +13,14 @@
   <main>
     <section class="boxed-panel">
       <div id="owner-access-form">
+        <h1 id="owner-analytics-login-title" style="margin-top:0;">Owner Analytics</h1>
+        <div id="owner-location-picker" style="margin-bottom: 1rem;">
+          <label for="owner-location-select">Facility Location:</label>
+          <select id="owner-location-select" style="width: 100%; max-width: 340px; padding: 0.65rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); background: var(--bg-card); color: var(--text-dark);">
+            <option value="newport-news">Newport News Facility</option>
+            <option value="suffolk">Suffolk Facility</option>
+          </select>
+        </div>
         <label for="owner-code">Owner Code:</label>
         <div class="owner-access-group">
           <input type="password" id="owner-code" placeholder="Enter owner code" autocomplete="off">
@@ -26,7 +28,7 @@
         </div>
       </div>
       <div id="owner-stats-container" style="display: none;">
-        <!-- Analytics UI copied from original -->
+        <!-- Analytics UI loaded by script.js -->
       </div>
     </section>
   </main>
@@ -34,7 +36,7 @@
   <div id="footer-root"></div>
 
   <script src="src/templates.js"></script>
-  <script>renderOwnerHeader();</script>
+  <script>renderOwnerHeader(window.WCGFacility.resolveOwnerLocation() || 'newport-news');</script>
 
   <script src="src/script.js"></script>
 </body>

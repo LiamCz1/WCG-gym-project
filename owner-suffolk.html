@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>World Class Gymnastics | Suffolk Owner Portal</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="header-root"></div>
+
+  <main style="max-width: 1000px; width: 100%; margin: 2rem auto; padding: 0 1rem;">
+    <section class="boxed-panel">
+      <div style="margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem;">
+        <span class="hero-overline">SUFFOLK ONLY</span>
+        <h1 style="margin: 0.35rem 0 0.25rem;">Suffolk Owner Portal</h1>
+        <p style="margin: 0; color: var(--text-muted);">5196 Nansemond Parkway, Suffolk, VA 23435 &middot; (757) 488-5050</p>
+      </div>
+
+      <div id="owner-access-form">
+        <p style="color: var(--text-muted); margin-bottom: 1rem;">Sign in with the Suffolk owner code to view Suffolk bookings, lessons, settings, and analytics. Newport News data is kept separate.</p>
+        <label for="owner-code">Suffolk Owner Code:</label>
+        <div class="owner-access-group">
+          <input type="password" id="owner-code" placeholder="Enter Suffolk owner code" autocomplete="off">
+          <button id="owner-login-btn" class="verify-btn" type="button">Open Suffolk Portal</button>
+        </div>
+      </div>
+
+      <div id="owner-portal-dashboard" style="display: none;">
+        <div class="stats-grid" id="portal-quick-stats" style="margin-bottom: 2rem;"></div>
+
+        <div class="location-quick-grid">
+          <a href="admin-bookings.html?location=suffolk" class="location-quick-card" style="text-decoration: none;">
+            <strong>Suffolk Bookings Calendar</strong>
+            <span>View and manage only Suffolk lesson reservations.</span>
+          </a>
+          <a href="admin-lessons.html?location=suffolk" class="location-quick-card" style="text-decoration: none;">
+            <strong>Suffolk Owner Lessons</strong>
+            <span>Create, edit, and remove coaching offers and clinics for Suffolk.</span>
+          </a>
+          <a href="admin-settings.html?location=suffolk" class="location-quick-card" style="text-decoration: none;">
+            <strong>Suffolk Custom Messages</strong>
+            <span>Customize Suffolk homepage copy and lesson promo codes.</span>
+          </a>
+          <a href="admin-analytics.html?location=suffolk" class="location-quick-card" style="text-decoration: none;">
+            <strong>Suffolk Analytics</strong>
+            <span>View bookings, revenue, and unique bookers for Suffolk only.</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-root"></div>
+
+  <script src="src/templates.js"></script>
+  <script>
+    const PORTAL_LOC = 'suffolk';
+    renderOwnerHeader(PORTAL_LOC);
+
+    function renderPortalStats() {
+      const statsEl = document.getElementById('portal-quick-stats');
+      if (!statsEl) return;
+      const bookings = window.WCGFacility.getBookedSlots(PORTAL_LOC);
+      const lessons = window.WCGFacility.getCustomLessons(PORTAL_LOC);
+      const revenue = bookings.reduce((sum, b) => sum + ((Number(b.price) || 0) * (Number(b.numPeople) || 1)), 0);
+      statsEl.innerHTML = `
+        <div class="stat"><h3>Suffolk Bookings</h3><p>${bookings.length}</p></div>
+        <div class="stat"><h3>Published Lessons</h3><p>${lessons.length}</p></div>
+        <div class="stat"><h3>Lesson Revenue</h3><p>$${revenue.toFixed(2)}</p></div>
+      `;
+    }
+
+    function showPortal() {
+      document.getElementById('owner-access-form').style.display = 'none';
+      document.getElementById('owner-portal-dashboard').style.display = 'block';
+      renderOwnerHeader(PORTAL_LOC);
+      renderPortalStats();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const codeInput = document.getElementById('owner-code');
+      const loginBtn = document.getElementById('owner-login-btn');
+
+      if (window.WCGFacility.isOwnerAuthorized(PORTAL_LOC)) {
+        showPortal();
+      }
+
+      if (loginBtn && codeInput) {
+        loginBtn.addEventListener('click', () => {
+          if (!window.WCGFacility.authorizeOwner(PORTAL_LOC, codeInput.value)) {
+            alert('Invalid Suffolk owner code.');
+            return;
+          }
+          showPortal();
+        });
+        codeInput.addEventListener('keypress', (e) => {
+          if (e.key === 'Enter') loginBtn.click();
+        });
+      }
+    });
+  </script>
+  <script src="src/script.js"></script>
+</body>
+</html>

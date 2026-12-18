@@ -1,8 +1,8 @@
-# Newsletter server
+# World Class Gymnastics Server
 
-This small Express server stores newsletter subscribers in `subscribers.json` and can send newsletters via SMTP using `nodemailer`.
+Optional Express server providing Stripe Checkout and webhook endpoints.
 
-Setup
+## Setup
 
 1. Install dependencies:
 
@@ -11,30 +11,10 @@ cd server
 npm install
 ```
 
-2. Create a `.env` in `server/` with SMTP credentials, for example:
-
-```
-SMTP_HOST=smtp.example.com
-SMTP_PORT=587
-SMTP_SECURE=false
-SMTP_USER=your-smtp-user
-SMTP_PASS=your-smtp-password
-FROM_EMAIL="Gymnastics Store <no-reply@yourdomain.com>"
-PORT=3000
-```
+2. Configure environment variables (`STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `PUBLIC_APP_URL`, `PORT`).
 
 3. Start the server:
 
 ```bash
 npm start
 ```
-
-Endpoints
-
-- `POST /subscribe` { email, name } — adds subscriber
-- `GET /subscribers` — list subscribers
-- `POST /send-newsletter` { subject, text, html } — send email to all subscribers
-
-Scheduling
-
-Run a cron job or Windows Task Scheduler entry to call `POST /send-newsletter` with your content, or run a small script that calls the endpoint.

@@ -3,14 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>APEX GYM | My Bookings</title>
+  <title>World Class Gymnastics | My Bookings</title>
+  <link rel="icon" type="image/svg+xml" href="public/images/favicon.svg">
   <link rel="stylesheet" href="style.css">
-  <script>
-    (function() {
-      const savedTheme = localStorage.getItem('theme') || 'dark';
-      document.documentElement.setAttribute('data-theme', savedTheme);
-    })();
-  </script>
 </head>
 <body>
   <div id="header-root"></div>
@@ -37,28 +32,80 @@
   <script src="src/templates.js"></script>
   <script src="src/script.js"></script>
   <script type="module">
-    import { loadMyBookings, loadMyOrders } from './src/supabase-data.js';
+    import { loadMyBookings } from './src/supabase-data.js';
     import { supabase } from './src/supabase-client.js';
 
+    function renderLocalLookup(reference, email) {
+      const listEl = document.getElementById('bookings-list');
+      const allSlots = [
+        ...window.WCGFacility.getBookedSlots('newport-news').map(s => ({ ...s, facilityLabel: 'Newport News' })),
+        ...window.WCGFacility.getBookedSlots('suffolk').map(s => ({ ...s, facilityLabel: 'Suffolk' }))
+      ];
+      const refUpper = String(reference || '').trim().toUpperCase();
+      const emailLower = String(email || '').trim().toLowerCase();
+      if (!refUpper || !emailLower) {
+        listEl.innerHTML = '<p class="no-bookings">Enter your booking reference and email above to look up a reservation.</p>';
+        return;
+      }
+      const matches = allSlots.filter(s =>
+        String(s.reference || '').trim().toUpperCase() === refUpper &&
+        String(s.bookerEmail || '').trim().toLowerCase() === emailLower
+      );
+      if (!matches.length) {
+        listEl.innerHTML = '<p class="no-bookings">No matching bookings found in this browser.</p>';
+        return;
+      }
+      listEl.innerHTML = matches.map(s => `
+        <div class="owner-booking-item">
+          <div class="owner-booking-info">
+            <strong>${s.lesson || 'Lesson'} (${s.facilityLabel})</strong>
+            <p>Booking reference: ${s.reference || 'N/A'}</p>
+            <p>${s.date || ''} &middot; ${s.time || ''}</p>
+            <p>Location: ${s.location || s.facilityLabel}</p>
+            <p><strong>Price:</strong> $${((Number(s.price) || 0) * (Number(s.numPeople) || 1)).toFixed(2)}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
     async function renderDashboard() {
-      const { data: { user }, error: authError } = await supabase.auth.getUser();
       const listEl = document.getElementById('bookings-list');
       const lookupDiv = document.getElementById('booking-lookup');
+      const refInput = document.getElementById('lookup-reference');
+      const emailInput = document.getElementById('lookup-email');
+      const lookupBtn = document.getElementById('lookup-btn');
+
+      if (lookupBtn) {
+        lookupBtn.addEventListener('click', () => renderLocalLookup(refInput.value, emailInput.value));
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const qRef = params.get('reference');
+      const qEmail = params.get('email');
+      if (qRef && qEmail && refInput && emailInput) {
+        refInput.value = qRef;
+        emailInput.value = qEmail;
+        renderLocalLookup(qRef, qEmail);
+        return;
+      }
+
+      if (!supabase) {
+        renderLocalLookup('', '');
+        return;
+      }
+
+      const { data: { user }, error: authError } = await supabase.auth.getUser();
+      if (authError || !user) {
+        if (lookupDiv) lookupDiv.style.display = 'flex';
+        listEl.innerHTML = '<p class="no-bookings">Enter your booking reference above, or <a href="login.html">log in</a> to load account bookings.</p>';
+        return;
+      }
 
       if (lookupDiv) lookupDiv.style.display = 'none';
       listEl.innerHTML = '<p>Loading your data...</p>';
 
-      if (authError || !user) {
-        listEl.innerHTML = '<p class="no-bookings">You must be logged in to view your bookings and orders. <a href="login.html">Log in here</a>.</p>';
-        return;
-      }
-
       try {
-        const [bookings, orders] = await Promise.all([
-          loadMyBookings(),
-          loadMyOrders()
-        ]);
-
+        const bookings = await loadMyBookings();
         let html = '<h2>My Bookings</h2>';
         if (!bookings || bookings.length === 0) {
           html += '<p class="no-bookings">You have no bookings.</p>';
@@ -77,27 +124,7 @@
             `;
           });
         }
-
-        html += '<h2 style="margin-top: 2rem;">My Orders</h2>';
-        if (!orders || orders.length === 0) {
-          html += '<p class="no-bookings">You have no orders.</p>';
-        } else {
-          orders.forEach((o) => {
-            html += `
-              <div class="owner-booking-item">
-                <div class="owner-booking-info">
-                  <strong>Order ID: ${o.id.substring(0,8)}</strong>
-                  <p>Status: ${o.status}</p>
-                  <p>Total: $${(Number(o.total) || 0).toFixed(2)}</p>
-                  <p>Items: ${Array.isArray(o.items) ? o.items.length : 0}</p>
-                </div>
-              </div>
-            `;
-          });
-        }
-
         listEl.innerHTML = html;
-
       } catch (err) {
         listEl.innerHTML = `<p class="no-bookings">Error loading data: ${err.message}</p>`;
       }

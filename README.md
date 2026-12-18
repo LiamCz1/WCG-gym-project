@@ -1,9 +1,9 @@
-# APEX GYM — Project README
+# World Class Gymnastics (Newport News) — Project README
 
 ## Overview
-This repository is a gymnastics store and coaching service demo (APEX GYM). It includes pages for Home, Shop, Lessons, Bookings, authentication demos, owner tools, and the first React/Vite home-page migration at `react-home.html`.
+This repository is a website for **World Class Gymnastics** with dedicated facility areas for **Newport News** (`343 Bell King Road, Newport News, VA 23606`) and **Suffolk / World Class Too** (`5196 Nansemond Parkway, Suffolk, VA 23435`). It includes pages for Home, Programs & Lessons, Bookings, authentication demos, owner tools, and the React/Vite home-page view at `react-home.html`.
 
-Important note: many demo features store data in `localStorage` (cart, bookings, promo settings). This is fine for learning and testing, but not suitable for production or storing PII.
+Important note: many demo features store data in `localStorage` (bookings, promo settings). This is fine for learning and testing, but not suitable for production or storing PII.
 
 ## Quick Start (serve locally)
 - Option A — simple static server (Node):
@@ -33,24 +33,22 @@ npm start
 Copy `.env.example` to `.env` before enabling Supabase or Stripe. Keep server-only keys out of browser code and Git.
 
 ## Project Structure (important files)
-- `index.html` — Home / landing page
-- `product.html`, `product-details.html` — Shop and product views
-- `style.css` — Main site styles
-- `src/script.js` — Client-side site logic (products, UI behavior)
+- `index.html` — Home / landing page for World Class Gymnastics (Newport News)
+- `lessons.html`, `my-bookings.html` — Lessons, clinics, and booking management
+- `style.css` — Main site styles (World Class Gymnastics royal blue & navy theme)
+- `src/script.js` — Client-side site logic (programs, UI behavior, owner tools)
 - `src/auth.js` — Authentication demo wiring (Google, owner UI)
-- `src/react/` — First React/Vite page migration
+- `src/react/` — React/Vite home page view
 - `src/supabase-client.js`, `src/supabase-data.js` — Environment-gated Supabase access
-- `supabase/schema.sql` — Products, bookings, orders, and row-level security policies
-- `server/index.js` — Newsletter API and fail-closed Stripe Checkout/webhook routes
-- `server/` — small server-side utilities and owner scripts (if present)
+- `supabase/schema.sql` — Bookings table and row-level security policies
+- `server/index.js` — Optional Stripe Checkout/webhook routes
+- `server/` — small server-side utilities (if present)
 - `public/images/` — media assets
 
 ## Current Features (what works now)
-- Static product catalogue rendered by `src/script.js` (client-side)
-- Shopping cart demo that uses `localStorage` for persistence
-- Booking demo pages that save bookings to `localStorage`
+- Main-screen **Newport News** and **Suffolk** location switcher with dedicated facility areas and programs rendered by `src/script.js`
+- Private coaching & clinic booking pages that save bookings to `localStorage`
 - Theme toggle (light/dark) persisted in `localStorage`
-- Contact form wired to a Formspree endpoint
 - Basic accessibility considerations (skip link, alt text on main hero image)
 
 ## Roadmap Status
